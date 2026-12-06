@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - "@byo-oss/*"
+overrides:
+  "@better-auth/utils": 0.5.1

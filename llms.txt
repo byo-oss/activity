@@ -1,0 +1,302 @@
+# @byo-oss/activity
+
+Organization activity feed and audit log as a better-auth plugin. One append-only `activityEvent` table in the app's own database (any better-auth adapter). Rows come in three ways: `record(event)` on the BYO event bus, built-in capture of better-auth's own actions, and a server-only `recordActivity`. Each row is written for the org feed, for org admins only, for one user's own history, or dropped. Requires better-auth ^1.7.16 and the organization plugin. Required peers: better-auth ^1.7.16, @better-auth/core ^1.7.16 (same version as better-auth), @byo-oss/core ^0.2.0 and better-call ^1.4.5; react >=18 is optional (for /react). Depends on zod ^4.6.6.
+
+## Install & wire
+
+npm install @byo-oss/activity
+
+Subpaths: "@byo-oss/activity" (activity, activityStatements, ACTIVITY_ERROR_CODES, AUTH_ACTIVITY_TYPES, AUTH_APP_ACTIVITY_TYPES, deleteOrganizationData, exportActivityData, types ActivityOptions, ActivityRow, Audience, ActivitySource, AuthActivityType), "@byo-oss/activity/client" (activityClient, activityStatements: browser-safe), "@byo-oss/activity/react" (useActivityFeed, useAuditLog, useMyActivity, ActivityFeed, AuditLog, defaultActivityLabels), "@byo-oss/activity/testing" (flushActivity, hangActivityStore, failActivityStore; ESM and CJS).
+
+Every sample below is complete and compiles as written. Paths in the first comment line show how the files import each other.
+
+```ts
+// lib/permissions.ts
+import { createAccessControl } from "better-auth/plugins/access"
+import { adminAc, defaultStatements, memberAc, ownerAc } from "better-auth/plugins/organization/access"
+import { activityStatements } from "@byo-oss/activity"
+
+// activityStatements = { activity: ["read", "audit", "export"] }: read = the feed, audit = the audit log, export = the export
+export const ac = createAccessControl({ ...defaultStatements, ...activityStatements })
+export const roles = {
+  owner: ac.newRole({ ...ownerAc.statements, activity: ["read", "audit", "export"] }),
+  admin: ac.newRole({ ...adminAc.statements, activity: ["read", "audit", "export"] }),
+  member: ac.newRole({ ...memberAc.statements, activity: ["read"] }),
+}
+```
+
+```ts
+// lib/auth.ts
+import { createEventBus } from "@byo-oss/core"
+import { activity } from "@byo-oss/activity"
+import { support } from "@byo-oss/support"
+import { betterAuth } from "better-auth"
+import { organization } from "better-auth/plugins/organization"
+import { twoFactor } from "better-auth/plugins/two-factor"
+import { ac, roles } from "./permissions"
+
+// the const comes first: `record` is the bus consumer and `plugins` needs the same object
+const activityPlugin = activity({ retentionDays: 365 })
+const onEvent = createEventBus([activityPlugin.record])
+
+export const auth = betterAuth({
+  plugins: [
+    organization({ ac, roles }), // required, and listed before activity()
+    twoFactor(), // if used: listed before activity()
+    activityPlugin,
+    support({ onEvent }), // hand the same onEvent to every BYO package
+  ],
+})
+```
+
+Boot errors (prefix "[@byo-oss/activity]"): ORGANIZATION_PLUGIN_REQUIRED when the organization plugin is missing; organization or two-factor listed after activity; the same activity() object initialised by a second betterAuth(); a retentionDays that is not an integer >= 1; an unknown capture.exclude entry. `record` before init warns once and drops the event. Migration: `npx @better-auth/cli migrate` (adds activityEvent only).
+
+```ts
+// lib/auth-client.ts
+import { createAuthClient } from "better-auth/react"
+import { organizationClient } from "better-auth/client/plugins"
+import { activityClient } from "@byo-oss/activity/client"
+
+export const authClient = createAuthClient({
+  plugins: [organizationClient(), activityClient()],
+})
+```
+
+## Options (activity(options); every option is optional)
+
+- onEvent: ByoEventHandler. Accepted (SPEC 11.3); activity emits no events in 0.1.0.
+- onRecord: (row: ActivityRow) => void | Promise<void>. After every stored row, any source; caught, never awaited.
+- authorize: ({ session, headers, organizationId, permissions }) => Promise<boolean>. Default: the caller is a member of the organization and the member's role holds the permission; no organization denies. A replacement replaces the whole check (vendor staff, plan gating).
+- capture: true | false | { exclude?: AuthActivityType[] }. Default true.
+- classify: (row) => Audience | null | undefined. First rule: a value other than undefined is the audience (null drops). Runs inside the guarded, deferred write.
+- retentionDays: integer >= 1; unset keeps rows forever.
+- organizationCleanup: default true. false keeps rows after /organization/delete and leaves deleteOrganizationData out of the plugin's `byo` key (core's fan-out skips activity).
+- recordIp: default true. false (or advanced.ipAddress.disableIpTracking) leaves ipAddress and userAgent null.
+- schema: rename the table and columns (mergeSchema).
+
+## Endpoints (the four reads need a session; no credential-free route)
+
+| auth.api key | Method and path | Kind | Input | Returns |
+| listActivity | GET /activity/feed | activity:read in organizationId | organizationId, cursor?, limit?, types? | { items, nextCursor }: organization rows: id, type, occurredAt, actorType, actorId, actor { name, image } | null, userId, subjectType, subjectId, data |
+| listAuditLog | GET /activity/audit | activity:audit | organizationId, cursor?, limit?, types?, actorId?, from?, to? | organization + admin rows: feed fields plus source, outcome, ipAddress, userAgent, audience; actor also has email (current members only) |
+| exportAuditLog | GET /activity/audit/export | activity:export | organizationId, from, to, format "csv" | "jsonl", types?, actorId? | streamed file, Content-Disposition: attachment |
+| listMyActivity | GET /activity/mine | own rows | cursor?, limit? | the caller's user rows: id, type, occurredAt, outcome, actorType, actorId, data; ipAddress and userAgent only where the caller or nobody is the actor |
+| recordActivity | none | server-only | type, occurredAt, actorId (null = system), subject { type, id }, data; optional organizationId, userId, audience, actorType, outcome, ipAddress, userAgent | { id }, or { id: null } when the audience rules drop the row, its user or org no longer exists, or the write fails (only a failed write is logged); bad input throws 400 (ACTIVITY_TYPE_INVALID, ACTIVITY_TYPE_RESERVED, ACTIVITY_AUDIENCE_INVALID, or validation) |
+| queryActivity | none | server-only | organizationId + the listAuditLog filters | the listAuditLog page; no permission check, apply your own first |
+| processActivityRetention | none | server-only | batchSize? (default 500) | { deleted, hasMore } |
+
+Pages are newest first, 1 to 100 rows (default 50). `types` takes one type or at most 90. `from` and `to` are inclusive; on the export both are required and at most 366 days apart. `actor` is null for system rows and deleted users (tell them apart by actorType and actorId). A failed authorize answers 403 ACTIVITY_FORBIDDEN. Client: authClient.activity.feed({ query }), .audit({ query }), .audit.export({ query }), .mine({ query }).
+
+Error codes (ACTIVITY_ERROR_CODES): ORGANIZATION_PLUGIN_REQUIRED, ACTIVITY_FORBIDDEN (403), ACTIVITY_TYPE_INVALID, ACTIVITY_TYPE_RESERVED, ACTIVITY_AUDIENCE_INVALID, ACTIVITY_RANGE_INVALID, ACTIVITY_CURSOR_INVALID (all 400).
+
+## Audiences (set once, at write time; readers filter on the column only)
+
+- organization: the feed, the audit log and the export. Org-visible support events, usage limit reached, auth.invitation.accepted and auth.member.added (when they succeeded).
+- admin: the audit log and the export only. Admin auth actions (member removed, role changed, API key created or deleted, SSO, organization changes), entitlements overrides and plan changes, app rows with no audience, and any bus type activity doesn't know yet.
+- user: that user's listMyActivity only. Sign-ins, failed email sign-ins, password and 2FA changes, sessions revoked, passkeys, linked accounts, a private support ticket for its requester, and a refused admin call whose org was stripped (the actor's own attempt).
+- dropped: staff-internal support notes, all notifications.*, private tickets' staff-only events, and any bus or captured row that fails the check below.
+
+A user row needs a userId; an organization or admin row needs an organizationId. A bus or captured row that fails is dropped (a failed sign-in for an unknown email has no user); an app row that fails answers ACTIVITY_AUDIENCE_INVALID.
+
+## Capture (capture: true)
+
+One `auth.*` row per better-auth call it knows, successful or refused; outcome is "ok" or the error code. Sign-up is not captured (record auth.user.sign_up_started yourself). The actor comes from the request's session: a server-side auth.api call without the user's headers records System. Failed sign-ins are stored only for email and password sign-in (the email names an account); failed social, magic-link, passkey, SSO and two-factor steps leave no row. Captured types (AUTH_ACTIVITY_TYPES): auth.user.signed_in, sign_in_failed, signed_out, password_changed, email_change_requested; auth.two_factor.enabled, disabled; auth.passkey.added, removed; auth.session.revoked; auth.account.linked, unlinked; auth.organization.created, updated, deleted; auth.member.removed, role_changed, left; auth.invitation.created, accepted, rejected, canceled; auth.api_key.created, deleted; auth.sso_provider.registered; auth.impersonation.started, stopped. AUTH_APP_ACTIVITY_TYPES (capture can't see them; record them with recordActivity): auth.user.password_reset, auth.user.sign_up_started, auth.member.added.
+
+Captured sign-in methods: email, social (provider), magic_link, two_factor (factor), passkey, sso (providerId; OIDC and SAML). /sign-in/username and /sign-in/phone-number are not captured; record auth.user.signed_in through recordActivity. Password resets and /delete-user are not captured. An impersonating admin is the actor, with data.onBehalfOf set to the impersonated user's id. Capture never sets actorType "apiKey". data holds ids and enums only (no emails, names, tokens, keys).
+
+IP and user agent come from better-auth's getIP: set advanced.ipAddress.ipAddressHeaders; IPv6 is masked to advanced.ipAddress.ipv6Subnet (default /64); without advanced.ipAddress.trustedProxies only a single-value x-forwarded-for is trusted (behind a proxy chain every IP is null); dev and test fall back to 127.0.0.1. The user agent is cut at 512 characters. Both are null for a direct auth.api call with no headers.
+
+An API key's owner is its referenceId: the organization when that id is an existing organization, else the user. With the API-key plugin's storage "secondary-storage" and no database fallback, a deleted key isn't found and its delete row is dropped.
+
+## Recording app rows
+
+Type: <package>.<noun>.<past_tense_verb>, lower case, three parts (else ACTIVITY_TYPE_INVALID). Reserved prefixes (ACTIVITY_TYPE_RESERVED): activity., support., notifications., entitlements., feedback., the id of every installed plugin, and any auth.* type outside AUTH_ACTIVITY_TYPES and AUTH_APP_ACTIVITY_TYPES. Rows get source "app".
+
+```ts
+// lib/record.ts
+import { auth } from "./auth"
+
+export async function recordInvoicePaid(organizationId: string, apiKeyId: string): Promise<string | null> {
+  const { id } = await auth.api.recordActivity({
+    body: {
+      type: "billing.invoice.paid",
+      occurredAt: new Date(),
+      actorId: apiKeyId,
+      actorType: "apiKey",
+      organizationId,
+      audience: "organization",
+      subject: { type: "invoice", id: "inv_1" },
+      data: { amountCents: 4200 },
+    },
+  })
+  return id
+}
+```
+
+```ts
+// lib/query.ts
+import { auth } from "./auth"
+
+// server-only, no permission check: apply your own first (an API key, an OAuth client)
+export async function recentAudit(organizationId: string) {
+  const page = await auth.api.queryActivity({
+    query: { organizationId, limit: 20, types: ["auth.member.removed", "auth.member.role_changed"] },
+  })
+  return page.items
+}
+```
+
+## Permissions, plan gating, vendor staff
+
+Suggested mapping: members read; admins and owners read, audit, export (the roles sample above). Plan gating and vendor staff go through `authorize`, which replaces the default check.
+
+```ts
+// lib/auth-gated.ts
+import { activity } from "@byo-oss/activity"
+import { defineEntitlements } from "@byo-oss/entitlements/catalog"
+import { createEntitlements, entitlements } from "@byo-oss/entitlements"
+import { betterAuth } from "better-auth"
+import { organization } from "better-auth/plugins/organization"
+
+const catalog = defineEntitlements({
+  features: ["auditExport"],
+  limits: {},
+  plans: {
+    free: { features: { auditExport: false }, limits: {} },
+    business: { features: { auditExport: true }, limits: {} },
+  },
+  defaultPlan: "free",
+})
+
+// user ids, not emails: an email can be registered by anyone before your staff member signs up
+const staffUserIds = new Set((process.env.STAFF_USER_IDS ?? "").split(",").filter(Boolean))
+
+export const auth = betterAuth({
+  plugins: [
+    organization(),
+    entitlements({ catalog }),
+    activity({
+      // annotate the return type so TypeScript doesn't infer `auth` from itself
+      authorize: async ({ session, headers, organizationId, permissions }): Promise<boolean> => {
+        if (!organizationId) return false
+        // vendor staff: read the audit log of a customer organization, nothing else
+        if (staffUserIds.has(session.user.id) && permissions.activity?.every((action) => action === "audit")) return true
+        const member = await auth.api.hasPermission({ headers, body: { organizationId, permissions } })
+        if (!member.success) return false
+        // the export is a paid feature: deny it unless the plan has auditExport
+        if (permissions.activity?.includes("export")) {
+          const gate = await createEntitlements(auth, catalog).hasFeature(organizationId, "auditExport")
+          return gate.allowed
+        }
+        return true
+      },
+    }),
+  ],
+})
+```
+
+## Export
+
+exportAuditLog streams organization + admin rows (never user), oldest first, in keyset pages of 500; the file is never built in memory. CSV: RFC 4180, CRLF, header, columns id, occurred_at, type, source, outcome, actor_type, actor_id, actor_email, user_id, subject_type, subject_id, ip_address, user_agent, data (compact JSON); cells starting with = + - @ tab or CR get a leading '. actor_email is set only for current members. JSON Lines: WorkOS createEvent names: action, occurred_at, actor { type, id } (system = { type: "system", id: "system" }), targets, context { location (IP or "0.0.0.0"), user_agent (left out when none) }, metadata (data + outcome, source, organization_id), version 1.
+
+exportActivityData(auth, { organizationId?, cursor? }) is the full data export: every audience, oldest first, pages of 500, each row plus actorEmail and userEmail, with IPs and user agents. It returns rows an org admin may not read: it is for the data's owner, never an org endpoint.
+
+```ts
+// scripts/export.ts (server only)
+import { writeFile } from "node:fs/promises"
+import { exportActivityData } from "@byo-oss/activity"
+import { auth } from "../lib/auth"
+
+export async function exportOrganization(organizationId: string): Promise<void> {
+  let cursor: string | null = null
+  let n = 0
+  do {
+    const page = await exportActivityData(auth, cursor === null ? { organizationId } : { organizationId, cursor })
+    await writeFile(`activity-${n++}.json`, JSON.stringify(page.rows))
+    cursor = page.nextCursor
+  } while (cursor)
+}
+```
+
+Cursors are base64url JSON ({ at, offset }); a malformed one throws ACTIVITY_CURSOR_INVALID. A row written into the boundary millisecond between two page requests can cause one repeat and one miss.
+
+## Lifecycle, retention, uninstall
+
+- User deleted: their user-audience rows are deleted in every org, ipAddress and userAgent are cleared where they acted, org rows keep the bare id. No foreign keys on actorId, userId, subjectId or organizationId.
+- Organization deleted via /organization/delete: its rows are removed (organizationCleanup); a refused attempt is recorded and the rows stay. Other deletes: deleteOrganizationData(auth, organizationId). Member removed or left: rows stay.
+- Retention: call auth.api.processActivityRetention({ body: {} }) from a cron while hasMore (or core's sweepAll(auth)); deletes rows older than retentionDays, oldest first.
+- Uninstall: remove activity() and activityPlugin.record from the bus list, then `drop table "activityEvent";`. Nothing is added to better-auth's tables.
+
+## Delivery guarantees
+
+In-process and best effort: at most once, never retried or replayed. A crash, a frozen serverless instance or an adapter error between the source write and the activity write loses the row. Captured rows are written after the response (better-auth's runInBackground) on the base adapter, outside any transaction (even when the captured call ran in one); on serverless hosts set advanced.backgroundTasks.handler to the host's waitUntil. record (bus) and recordActivity write inline and join a caller's transaction. recordActivity answers { id: null } when the audience rules drop the row, its user or org no longer exists, or the write fails (only a failed write is logged), and throws 400 only on bad input. An in-flight write re-checks after its insert for a user or org deleted meanwhile; three edge cases remain: a row recorded inside your transaction that a delete overtakes before commit can survive it; on pooled Postgres, a captured row about a user or org created in a transaction not yet committed can be dropped; an org delete (or deleteOrganizationData) run inside your own transaction can miss a captured row inserted before it commits. If that re-check itself fails on an adapter error, the row stays as inserted and the error is logged with its row id. A hook that throws is logged and never fails the request. For tamper evidence use Pangea; for a hosted guarantee, WorkOS.
+
+## Outgrowing this
+
+Targets: WorkOS Audit Logs (the JSON Lines already use its names), Retraced, Pangea Secure Audit Log. Steps: (1) configure WorkOS event schemas for each type; (2) run in parallel with onRecord forwarding each new row to createEvent, scoped to the row's org, with the row id as the idempotency-key (rows with no org stay behind); (3) replay exportActivityData from the start, oldest first; (4) cut over; (5) uninstall.
+
+## React (@byo-oss/activity/react; pass the client as a prop)
+
+useActivityFeed({ client, organizationId, limit? }), useAuditLog({ client, organizationId, filters?, limit? }) with filters { types?, actorId?, from?, to? }, useMyActivity({ client, limit? }): each returns { items, loading, error, hasMore, loadMore, refresh }; useAuditLog also returns exportAuditLog({ format: "csv" | "jsonl", from, to }) → Promise<{ blob, filename }> (current types/actorId filters), exporting and exportError. ActivityFeed props: client, organizationId, limit, renderItem, onNavigate, labels, className and part class props. AuditLog props: the same plus typeOptions, renderRow, onDownload. Every string is in `labels` (defaultActivityLabels). Actors show as actor.name, "System" or "Deleted user". Tailwind v4 needs @source "<path>/node_modules/@byo-oss/activity/dist";.
+
+```tsx
+// components/activity.tsx
+import { ActivityFeed, AuditLog, useMyActivity } from "@byo-oss/activity/react"
+import { authClient } from "../lib/auth-client"
+
+export function Activity({ organizationId }: { organizationId: string }) {
+  const mine = useMyActivity({ client: authClient })
+  return (
+    <>
+      <ActivityFeed client={authClient} organizationId={organizationId} labels={{ empty: "Nothing yet" }} />
+      <AuditLog client={authClient} organizationId={organizationId} />
+      <p>{mine.items.length} of your own events loaded</p>
+    </>
+  )
+}
+```
+
+## Testing (@byo-oss/activity/testing)
+
+flushActivity(auth) awaits the deferred writes: call it before reading rows capture wrote, and in teardown before closing the database (a write pending at close can hang an in-process database such as PGlite 0.5). hangActivityStore(auth) makes every activity database call never settle (better-auth's own queries are untouched) and returns a restore function. failActivityStore(auth) makes activity's database calls and before snapshots throw, and returns a restore function.
+
+```ts
+// lib/activity.test.ts
+import { flushActivity } from "@byo-oss/activity/testing"
+import { activity } from "@byo-oss/activity"
+import { betterAuth } from "better-auth"
+import { memoryAdapter } from "better-auth/adapters/memory"
+import { getAuthTables } from "better-auth/db"
+import { organization } from "better-auth/plugins/organization"
+import { expect, it } from "vitest"
+
+it("records the creation of an organization", async () => {
+  const options = {
+    secret: "test_secret_test_secret_test_secret",
+    emailAndPassword: { enabled: true },
+    plugins: [organization(), activity()],
+  }
+  // the memory adapter needs one empty array per table
+  const tables: Record<string, object[]> = {}
+  for (const table of Object.keys(getAuthTables(options))) tables[table] = []
+  const auth = betterAuth({ ...options, database: memoryAdapter(tables) })
+
+  const { user } = await auth.api.signUpEmail({
+    body: { email: "owner@acme.test", password: "test_secret", name: "Owner" },
+  })
+  const created = await auth.api.createOrganization({
+    body: { name: "Acme", slug: "acme", userId: user.id },
+  })
+  await flushActivity(auth)
+
+  const page = await auth.api.queryActivity({ query: { organizationId: created.id } })
+  expect(page.items.map((item) => item.type)).toContain("auth.organization.created")
+})
+```
+
+## Notes
+
+- Call activity() once per auth instance and keep the const: `record` and the plugin are the same object.
+- The `activity.` and `auth.` prefixes belong to activity's own rows; the bus can't forge them (record drops them).
+- Plain `string` ids with no foreign keys: user, actor, subject and organization ids.
+- Typed `Promise<boolean>` on an `authorize` that references `auth` stops TypeScript inferring `auth` from itself.

@@ -1,0 +1,3 @@
+optimisticRepeatInstall: false
+minimumReleaseAgeExclude:
+  - "@byo-oss/*"

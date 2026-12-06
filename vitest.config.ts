@@ -1,0 +1,17 @@
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    environment: "node",
+    include: ["src/**/*.test.{ts,tsx}"],
+    exclude: [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/*.sql.test.ts",
+      "**/*.dist.test.ts",
+    ],
+    env: {
+      BYO_EXPECT_BA: "1.7.16",
+    },
+  },
+});
