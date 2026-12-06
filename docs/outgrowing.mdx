@@ -1,0 +1,60 @@
+---
+title: Outgrowing this
+description: When this plugin stops being the right fit, which tools to look at, and how to move to WorkOS Audit Logs without losing your history.
+group: operations
+order: 3
+---
+
+**Signs it is time to move:** you need tamper evidence, you stream the log to a SIEM, or you keep years of rows at volume.
+
+## Targets
+
+- [WorkOS Audit Logs](https://workos.com/docs/audit-logs.md) is the main exit: the export's JSON Lines already use its `createEvent` names.
+- [Retraced](https://github.com/retracedhq/retraced) (Apache-2.0, self-hosted) has a per-event publisher API and an embeddable viewer.
+- [Pangea Secure Audit Log](https://pangea.cloud/docs/audit/overview/about) is tamper-evident. Pick it when a customer needs cryptographic immutability, which this package doesn't offer.
+
+No vendor documents a bulk historical import, only per-event ingest, so the path maps each row to their per-event shape and replays it. The mapping uses `0.0.0.0` for a null location and `system` for a system actor.
+
+## Moving over
+
+1. Configure WorkOS event schemas for each `type`. WorkOS requires it before it accepts an event.
+2. Run both in parallel: forward each new row with `onRecord`, scoped to the row's org, with the row `id` as the `idempotency-key`, so step 3's replay of a row already forwarded is a no-op. Rows with no org (`user` audience) stay behind, because WorkOS events are per organization.
+3. Replay `exportActivityData` from the start, oldest first, through the same function.
+4. Cut over.
+5. Uninstall. See [Uninstall](/docs/activity/uninstall).
+
+```ts title="lib/forward-to-workos.ts"
+import type { ActivityRow } from "@byo-oss/activity"
+
+export async function forwardToWorkos(row: ActivityRow): Promise<void> {
+  if (!row.organizationId) return
+  const response = await fetch("https://api.workos.com/audit_logs/events", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${process.env.WORKOS_API_KEY ?? ""}`,
+      "idempotency-key": row.id,
+    },
+    body: JSON.stringify({
+      organization_id: row.organizationId,
+      event: {
+        action: row.type,
+        occurred_at: new Date(row.occurredAt).toISOString(),
+        actor: row.actorType === "system" ? { type: "system", id: "system" } : { type: row.actorType, id: row.actorId ?? "" },
+        targets: [
+          { type: row.subjectType, id: row.subjectId },
+          ...(row.userId && row.userId !== row.actorId && !(row.subjectType === "user" && row.subjectId === row.userId)
+            ? [{ type: "user", id: row.userId }]
+            : []),
+        ],
+        context: { location: row.ipAddress ?? "0.0.0.0", ...(row.userAgent ? { user_agent: row.userAgent } : {}) },
+        metadata: { ...row.data, outcome: row.outcome, source: row.source, organization_id: row.organizationId },
+        version: 1,
+      },
+    }),
+  })
+  if (!response.ok) throw new Error(`WorkOS answered ${response.status}`)
+}
+```
+
+Pass `onRecord: forwardToWorkos` to `activity()` for step 2, and call `forwardToWorkos` for each row of `exportActivityData` in step 3.

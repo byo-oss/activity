@@ -1,0 +1,84 @@
+---
+title: Capture and audiences
+description: How a row gets in, who can read it, which better-auth actions are captured, and how to record your own.
+group: guides
+order: 1
+---
+
+Every row has an `audience`, set once when the row is written. Rows reach the table three ways: the event bus, capture of better-auth's own actions, and `recordActivity` for your app's own actions.
+
+## Audiences
+
+| Audience | Who reads it | Typical rows |
+|---|---|---|
+| `organization` | the org feed, the audit log, the export | a new org-visible support ticket, a member who accepted an invitation, a usage limit reached |
+| `admin` | the audit log and the export only | a member removed, a role changed, an API key created, a plan changed, the app's own rows by default |
+| `user` | that user's `listMyActivity` only | sign-ins and failed sign-ins, password and 2FA changes, sessions revoked, a private support ticket for its requester |
+| dropped | nobody | staff-internal support notes, notifications, rows that fail the check below |
+
+A row needs a `userId` to be `user`, and an `organizationId` to be `organization` or `admin`, because every reader is scoped to one or the other. A captured or bus row that fails the check is dropped (a failed sign-in for an unknown email has no user, so it is not stored). An app row that fails it is rejected with `ACTIVITY_AUDIENCE_INVALID`. A bus type activity doesn't know yet, and `entitlements.*` events other than a reached limit, are `admin`, so a future package's events reach admins and not every member. Set your own with the `classify` option (see [Options](/docs/activity/options)).
+
+## What is captured
+
+With `capture` on, activity writes one `auth.*` row per better-auth call it knows, successful or refused. The row's `outcome` is `ok` or the error code. A failed sign-in is stored only for email and password sign-in, where the email names an account; failed social, magic-link, passkey, SSO and two-factor steps leave no row. `AUTH_ACTIVITY_TYPES` lists every captured type; the personal ones go to the user, the rest to org admins:
+
+- **Personal:** `auth.user.signed_in`, `sign_in_failed`, `signed_out`, `password_changed`, `email_change_requested`; `auth.two_factor.enabled` and `disabled`; `auth.passkey.added` and `removed`; `auth.session.revoked`; `auth.account.linked` and `unlinked`.
+- **Admin:** `auth.organization.created`, `updated`, `deleted`; `auth.member.removed`, `role_changed`, `left`; `auth.invitation.created`, `accepted`, `rejected`, `canceled`; `auth.api_key.created`, `deleted`; `auth.sso_provider.registered`; `auth.impersonation.started`, `stopped`.
+- **Org-safe:** `auth.invitation.accepted` and `auth.member.added` are for the whole org when they succeeded.
+- A plugin that isn't installed never fires. Password resets (no session) and `/delete-user` are not captured. Sign-up is not captured either: a new account's history starts with its first sign-in, so record `auth.user.sign_up_started` (or `auth.user.signed_in`) yourself if you want the sign-up session in it.
+
+Captured sign-in methods: `email`, `social` (with the `provider`), `magic_link`, `two_factor` (with the `factor`), `passkey` and `sso` (OIDC and SAML, with the `providerId`). `/sign-in/username` and `/sign-in/phone-number` are not captured; if you use them, record `auth.user.signed_in` through `recordActivity`.
+
+A call made by an impersonating admin records the admin as the actor, with the impersonated user's id in `data.onBehalfOf`. Capture never sets `apiKey` as an actor: record API-key operations through `recordActivity`. The actor comes from the request's session, so a server-side `auth.api` call made without the user's `headers` (for example `createApiKey` with `userId` in the body) records `System` as the actor; pass the request `headers`, or record the person yourself.
+
+`data` holds only the keys the capture table names, each an id or an enum. No emails, names, tokens, passwords or keys, and nothing reads `session.token`. A refused call can name an organization only through untrusted input, so that organization is kept only when the actor is a member of it; otherwise the row has no org and lands in the actor's own history.
+
+An API key's owner comes from its `referenceId`: the row goes to that organization when the id is an existing organization, else to the user. With the API-key plugin's `storage: "secondary-storage"` and no database fallback, a deleted key isn't found, and its delete row is dropped.
+
+## Recording your own rows
+
+`recordActivity` takes your app's actions. The type must be `<package>.<noun>.<past_tense_verb>`, three lower-case parts, else 400 `ACTIVITY_TYPE_INVALID`. These prefixes are reserved and answer 400 `ACTIVITY_TYPE_RESERVED`: `activity.`, `support.`, `notifications.`, `entitlements.`, `feedback.`, and the id of every plugin in `plugins`. The `auth.` prefix is allowed only for the types in `AUTH_ACTIVITY_TYPES` and `AUTH_APP_ACTIVITY_TYPES`. Rows are stored with `source: "app"`.
+
+The ones capture cannot see are `auth.user.password_reset`, `auth.user.sign_up_started` and `auth.member.added` (`auth.api.addMember` has no HTTP path). Record them yourself:
+
+```ts title="lib/record-member-added.ts"
+import { auth } from "./auth"
+
+export async function recordMemberAdded(input: { organizationId: string; actorId: string; memberId: string; userId: string }) {
+  await auth.api.recordActivity({
+    body: {
+      type: "auth.member.added",
+      occurredAt: new Date(),
+      actorId: input.actorId,
+      organizationId: input.organizationId,
+      userId: input.userId,
+      subject: { type: "member", id: input.memberId },
+      data: { memberId: input.memberId },
+    },
+  })
+}
+```
+
+An API-key caller is `actorType: "apiKey"`, which only `recordActivity` can set. `data` holds ids and enums, never emails, names, tokens or keys: it is kept as given, and deleting a user cannot find personal data inside it. Over 8 KB serialized it is replaced by `{ truncated: true }` and logged. An app row with `audience: "organization"` or `"admin"` and no org, or `"user"` and no user, answers 400 `ACTIVITY_AUDIENCE_INVALID`. With `actorType: "user"`, an `actorId` that is not a better-auth user (an outside id) is treated like a deleted user: the row keeps no IP or user agent.
+
+## IP address and user agent
+
+Activity reuses better-auth's `getIP`, so it stores what better-auth stores, honouring `advanced.ipAddress.ipAddressHeaders` and `disableIpTracking`. IPv6 is masked to the app's `advanced.ipAddress.ipv6Subnet` (default /64). The user agent is cut at 512 characters. Both are null for a call with no request or headers (a direct `auth.api` call), and with `recordIp: false`.
+
+`getIP` has two behaviours to know. Without `advanced.ipAddress.trustedProxies` it trusts only a single-value `x-forwarded-for`, so behind a chain of proxies every stored IP is null until you configure it. In dev and test it falls back to `127.0.0.1`.
+
+```ts title="lib/auth-ip.ts"
+import { activity } from "@byo-oss/activity"
+import { betterAuth } from "better-auth"
+import { organization } from "better-auth/plugins/organization"
+
+export const auth = betterAuth({
+  advanced: {
+    ipAddress: {
+      ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"],
+      ipv6Subnet: 64,
+    },
+  },
+  plugins: [organization(), activity({ recordIp: true })],
+})
+```

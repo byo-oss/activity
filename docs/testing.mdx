@@ -1,0 +1,47 @@
+---
+title: Testing
+description: Flush deferred writes before you read or close the database, and prove a request never waits on activity.
+group: guides
+order: 5
+---
+
+`@byo-oss/activity/testing` has no test-runner dependency and ships ESM and CJS. Capture writes after the request answers, so a test awaits `flushActivity(auth)` before it reads. Await it in teardown too, before you close the database: a write still pending when an in-process database closes can hang the test process (PGlite 0.5 spins in `close()` with a query in flight).
+
+| Export | What it does |
+|---|---|
+| `flushActivity(auth)` | awaits the deferred writes of this auth instance |
+| `hangActivityStore(auth)` | every activity database call never settles; better-auth's own queries are untouched. Returns a restore function. Use it to prove a request never waits on activity |
+| `failActivityStore(auth)` | every activity database call and every before snapshot throws. Returns a restore function |
+
+```ts title="lib/activity.test.ts"
+import { flushActivity } from "@byo-oss/activity/testing"
+import { activity } from "@byo-oss/activity"
+import { betterAuth } from "better-auth"
+import { memoryAdapter } from "better-auth/adapters/memory"
+import { getAuthTables } from "better-auth/db"
+import { organization } from "better-auth/plugins/organization"
+import { expect, it } from "vitest"
+
+it("records the creation of an organization", async () => {
+  const options = {
+    secret: "test_secret_test_secret_test_secret",
+    emailAndPassword: { enabled: true },
+    plugins: [organization(), activity()],
+  }
+  // the memory adapter needs one empty array per table
+  const tables: Record<string, object[]> = {}
+  for (const table of Object.keys(getAuthTables(options))) tables[table] = []
+  const auth = betterAuth({ ...options, database: memoryAdapter(tables) })
+
+  const { user } = await auth.api.signUpEmail({
+    body: { email: "owner@acme.test", password: "test_secret", name: "Owner" },
+  })
+  const created = await auth.api.createOrganization({
+    body: { name: "Acme", slug: "acme", userId: user.id },
+  })
+  await flushActivity(auth)
+
+  const page = await auth.api.queryActivity({ query: { organizationId: created.id } })
+  expect(page.items.map((item) => item.type)).toContain("auth.organization.created")
+})
+```

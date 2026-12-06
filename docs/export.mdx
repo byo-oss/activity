@@ -1,0 +1,47 @@
+---
+title: Export
+description: Stream the audit log as CSV or JSON Lines, and export every row in the documented schema for the data's owner.
+group: guides
+order: 3
+---
+
+`exportAuditLog` streams the audit log's rows (`organization` and `admin`, never `user`), oldest first, from keyset pages of 500, so the file is never built in memory. `from` and `to` are required and inclusive, at most 366 days apart. `format` is `csv` or `jsonl`; the response is `text/csv` or `application/x-ndjson` with `Content-Disposition: attachment`.
+
+```ts title="lib/export-audit-log.ts"
+import { authClient } from "./auth-client"
+
+export async function downloadAuditLog(organizationId: string) {
+  const to = new Date()
+  const from = new Date(to.getTime() - 30 * 24 * 60 * 60 * 1000)
+  return authClient.activity.audit.export({
+    query: { organizationId, from: from.toISOString(), to: to.toISOString(), format: "csv" },
+  })
+}
+```
+
+- **CSV:** RFC 4180 with CRLF and a header row. Columns: `id, occurred_at, type, source, outcome, actor_type, actor_id, actor_email, user_id, subject_type, subject_id, ip_address, user_agent, data` (`data` as compact JSON). A cell starting with `=`, `+`, `-`, `@`, a tab or a carriage return is prefixed with `'`, so a spreadsheet never runs it as a formula.
+- **JSON Lines:** one object per row with WorkOS `createEvent` names: `action` (the type), `occurred_at`, `actor { type, id }` (a system row is `{ type: "system", id: "system" }`), `targets` (the subject, plus the user when it differs from the actor), `context { location, user_agent }` (`location` is the IP, or `0.0.0.0` when there is none; `user_agent` is left out when there is none), `metadata` (`data` plus `outcome`, `source` and `organization_id`) and `version: 1`.
+- **Actor email** is set only when the actor is a current member of the organization. Staff and outsiders show no email.
+
+## Exporting everything
+
+`exportActivityData(auth, { organizationId?, cursor? })` is the full data export (SPEC 9.3). It returns pages of 500 rows, oldest first, in the documented schema, every audience, with `actorEmail` and `userEmail` where the user still exists, and with IPs and user agents. Without `organizationId` it returns every organization's rows and the rows with no organization.
+
+It returns rows an org admin may not read (`user` audience), so it is for the data's owner, never an org endpoint. Do not mount it behind a route a customer can call.
+
+```ts title="scripts/export-activity.ts"
+// server only
+import { writeFile } from "node:fs/promises"
+import { exportActivityData } from "@byo-oss/activity"
+import { auth } from "../lib/auth"
+
+export async function exportOrganization(organizationId: string): Promise<void> {
+  let cursor: string | null = null
+  let n = 0
+  do {
+    const page = await exportActivityData(auth, cursor === null ? { organizationId } : { organizationId, cursor })
+    await writeFile(`activity-${n++}.json`, JSON.stringify(page.rows))
+    cursor = page.nextCursor
+  } while (cursor)
+}
+```

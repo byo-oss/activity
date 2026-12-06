@@ -1,0 +1,29 @@
+---
+title: Delivery guarantees
+description: Recording is in-process and best effort. What can be lost, what runs after the response, and the serverless setting.
+group: operations
+order: 2
+---
+
+- **Recording is in-process and best-effort: at most once, never retried or replayed.** A crash, a frozen serverless instance or an adapter error between the source write and the activity write loses the row. Captured rows are written on the base adapter, outside any transaction, even when the captured call ran inside one. `recordActivity` and the bus consumer write inline: called inside your own transaction they join it, so a rollback drops the row with your data. Three edge cases remain: a row you record inside a transaction that a user or org delete overtakes before commit can survive that delete; on a pooled Postgres connection a captured row about a user or org created in a transaction that hasn't committed yet can be dropped; and an organization delete (or `deleteOrganizationData`) that you run inside your own transaction can miss a captured row inserted before that transaction commits. If the re-check after the insert itself fails on an adapter error, the row stays as inserted and the error is logged with its row id. On a single-connection database such as PGlite, the base adapter shares the open transaction's connection. For tamper evidence use Pangea; for a hosted guarantee use WorkOS.
+- **Captured rows are written after the response.** The hook takes a snapshot of everything the write needs, then hands one promise to better-auth's `runInBackground`. The request never awaits it, so a slow or broken activity table can't slow or fail a sign-in. A hook that throws is logged and never replaces the response.
+- **Serverless:** deferred writes go through `runInBackground`, so on a serverless host set `advanced.backgroundTasks.handler` to the host's `waitUntil`. Without it, rows can be lost when the instance freezes.
+
+  ```ts title="lib/auth-serverless.ts"
+  import { activity } from "@byo-oss/activity"
+  import { betterAuth } from "better-auth"
+  import { organization } from "better-auth/plugins/organization"
+
+  export function createAuth(waitUntil: (promise: Promise<unknown>) => void) {
+    return betterAuth({
+      advanced: { backgroundTasks: { handler: waitUntil } },
+      plugins: [organization(), activity()],
+    })
+  }
+  ```
+
+- **Bus rows** (`record`) are written inline, because the bus already runs after the source write commits. `onRecord` is never awaited, and an `onRecord` that throws is logged.
+- **Secondary storage.** Before-snapshots read through better-auth's own `internalAdapter`, so a session kept only in `secondaryStorage` is found. An API key kept only in secondary storage, with no database fallback, is not: its delete row is dropped.
+- **Retention sweeps** are at least once: an overlapping sweep only re-deletes what is already gone.
+- **Cleanup failures** after `/organization/delete` are logged without failing the response; run `deleteOrganizationData` to retry.
+- **Cursors:** see the boundary millisecond note in [Server API](/docs/activity/api#cursors).

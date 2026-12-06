@@ -1,0 +1,136 @@
+---
+title: Quickstart
+description: Add the plugin, migrate, add the client plugin, render the feed and record a first row in an existing better-auth app.
+group: get started
+order: 2
+---
+
+Five steps take an existing better-auth app, with the organization plugin and a database, to a working feed and a first recorded row. Each step ends on a check.
+
+<Steps>
+
+### Permissions and plugin
+
+Spread `activityStatements` into your access control and give roles the `activity` actions. Then add `activity()` to `betterAuth({ plugins })`.
+
+```ts title="lib/permissions.ts"
+import { createAccessControl } from "better-auth/plugins/access"
+import { adminAc, defaultStatements, memberAc, ownerAc } from "better-auth/plugins/organization/access"
+import { activityStatements } from "@byo-oss/activity"
+
+export const ac = createAccessControl({ ...defaultStatements, ...activityStatements })
+export const roles = {
+  owner: ac.newRole({ ...ownerAc.statements, activity: ["read", "audit", "export"] }),
+  admin: ac.newRole({ ...adminAc.statements, activity: ["read", "audit", "export"] }),
+  member: ac.newRole({ ...memberAc.statements, activity: ["read"] }),
+}
+```
+
+Wire the plugin and the bus together. `activity()` goes in a `const` first, because its `record` function is the bus consumer and `betterAuth` needs the same plugin object:
+
+```ts title="lib/auth.ts"
+import { createEventBus } from "@byo-oss/core"
+import { activity } from "@byo-oss/activity"
+import { support } from "@byo-oss/support"
+import { betterAuth } from "better-auth"
+import { organization } from "better-auth/plugins/organization"
+import { twoFactor } from "better-auth/plugins/two-factor"
+import { ac, roles } from "./permissions"
+
+const activityPlugin = activity({ retentionDays: 365 })
+
+// every BYO package takes this one `onEvent`; add each consumer to the list
+const onEvent = createEventBus([activityPlugin.record])
+
+export const auth = betterAuth({
+  // ...your existing config
+  plugins: [
+    organization({ ac, roles }), // required, and listed before activity()
+    twoFactor(), // if you use it: listed before activity()
+    activityPlugin,
+    support({ onEvent }),
+  ],
+})
+```
+
+- The organization plugin is required and must be listed before activity. Without it, boot fails with `ORGANIZATION_PLUGIN_REQUIRED`; listed after activity, boot fails too.
+- If you use the two-factor plugin, it must be listed before activity: after hooks run in plugin order, and activity has to see two-factor's rewritten response. Boot fails otherwise.
+- Call `activity()` once per auth instance. A second `betterAuth()` that initialises the same plugin object throws.
+- `record` before the plugin's `init` has run logs one `console.warn` and drops the event. It never waits, because the bus awaits each consumer inside the request that emitted the event.
+- Without the bus, activity still captures better-auth's own actions and takes `recordActivity` rows. The bus adds the BYO packages' events.
+
+Done when the app typechecks. It boots after step 2.
+
+### Migrate
+
+```sh
+npx @better-auth/cli migrate
+```
+
+Or run `npx @better-auth/cli generate` and then your drizzle or prisma flow. It adds one table, `activityEvent`, and nothing on better-auth's own tables.
+
+Done when the table exists in the dev database.
+
+### Add the client plugin
+
+Add `activityClient()` next to `organizationClient()`:
+
+```ts title="lib/auth-client.ts"
+import { createAuthClient } from "better-auth/react"
+import { organizationClient } from "better-auth/client/plugins"
+import { activityClient } from "@byo-oss/activity/client"
+
+export const authClient = createAuthClient({
+  plugins: [organizationClient(), activityClient()],
+})
+```
+
+Done when `authClient.activity.feed` typechecks.
+
+### Render the feed
+
+Render the feed for an organization. Tailwind v4 skips `node_modules`, so add `@source "<relative path>/node_modules/@byo-oss/activity/dist";` to the CSS file that imports Tailwind.
+
+```tsx title="components/org-activity.tsx"
+import { ActivityFeed } from "@byo-oss/activity/react"
+import { authClient } from "../lib/auth-client"
+
+export function OrgActivity({ organizationId }: { organizationId: string }) {
+  return <ActivityFeed client={authClient} organizationId={organizationId} />
+}
+```
+
+Done when a member sees the list or the empty state.
+
+### Record a first row
+
+Record a row from server code and read it back:
+
+```ts title="lib/first-call.ts"
+import { auth } from "./auth"
+
+export async function firstCall(organizationId: string) {
+  const { id } = await auth.api.recordActivity({
+    body: {
+      type: "billing.invoice.paid",
+      occurredAt: new Date(),
+      actorId: null,
+      organizationId,
+      subject: { type: "invoice", id: "inv_1" },
+      data: { amountCents: 4200 },
+    },
+  })
+  const page = await auth.api.queryActivity({ query: { organizationId } })
+  return { id, items: page.items }
+}
+```
+
+Done when `items` holds the row. It has `source: "app"` and `audience: "admin"`, since an app row with no `audience` is for admins only.
+
+</Steps>
+
+## Next
+
+- [Capture and audiences](/docs/activity/capture) explains which rows land where.
+- [Deletion and retention](/docs/activity/lifecycle) sets up the retention sweep.
+- On a serverless host, read [Delivery guarantees](/docs/activity/delivery) first.

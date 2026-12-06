@@ -1,0 +1,34 @@
+---
+title: Server API
+description: The seven auth.api endpoints, their inputs and returns, paging, the error codes and the cursor format.
+group: reference
+order: 1
+---
+
+Endpoints need a session. The four read endpoints are GET; `recordActivity`, `queryActivity` and `processActivityRetention` are server-only and have no path (code that walks `auth.api` sees them with `path` undefined). If your app limits what an impersonating admin may call, classify the four paths: `/activity/feed` and `/activity/audit` read org data; `/activity/mine` is the impersonated person's own history; `/activity/audit/export` downloads the audit log.
+
+## Endpoints
+
+| `auth.api` key | Method and path | Kind | Input | Returns |
+|---|---|---|---|---|
+| `listActivity` | GET `/activity/feed` | gated: `activity:read` in `organizationId` | `organizationId, cursor?, limit?, types?` | `{ items, nextCursor }` of `organization` rows: `id, type, occurredAt, actorType, actorId, actor { name, image }` or null, `userId, subjectType, subjectId, data` |
+| `listAuditLog` | GET `/activity/audit` | gated: `activity:audit` | `organizationId, cursor?, limit?, types?, actorId?, from?, to?` | `{ items, nextCursor }` of `organization` and `admin` rows: the feed fields plus `source, outcome, ipAddress, userAgent, audience`; `actor` also has `email`, for current members only |
+| `exportAuditLog` | GET `/activity/audit/export` | gated: `activity:export` | `organizationId, from, to, format: "csv" or "jsonl", types?, actorId?` | a streamed file with `Content-Disposition: attachment` (see [Export](/docs/activity/export)) |
+| `listMyActivity` | GET `/activity/mine` | own rows | `cursor?, limit?` | `{ items, nextCursor }` of the caller's `user` rows: `id, type, occurredAt, outcome, actorType, actorId, data`, plus `ipAddress, userAgent` only where the caller or nobody is the actor |
+| `recordActivity` | none | server-only | `type, occurredAt, actorId, subject { type, id }, data`, and optional `organizationId, userId, audience, actorType, outcome, ipAddress, userAgent` | `{ id }`, or `{ id: null }` when the audience rules drop the row, its user or org no longer exists, or the write fails; only a failed write is logged. Bad input throws a 400: `ACTIVITY_TYPE_INVALID`, `ACTIVITY_TYPE_RESERVED`, `ACTIVITY_AUDIENCE_INVALID` or a validation error |
+| `queryActivity` | none | server-only | `organizationId` and the `listAuditLog` filters | the `listAuditLog` page, with no permission check: apply your own first. For apps whose own API (API keys, OAuth) has no better-auth session |
+| `processActivityRetention` | none | server-only | `batchSize?` | `{ deleted, hasMore }` |
+
+- Pages hold 1 to 100 rows (default 50), newest first. `types` takes one type or a list of at most 90.
+- `from` and `to` are inclusive. On the audit log they are optional. On the export they are required, and a missing, reversed or longer-than-366-days range answers 400 `ACTIVITY_RANGE_INVALID`.
+- `actorId` is always present. `actor` is null for system rows and for deleted users; tell them apart by `actorType` and `actorId`.
+- `listMyActivity` never shows the IP or user agent of a row an impersonating admin acted in. An attempt on your own account with no actor (a failed sign-in) shows the IP.
+- A failed `authorize` answers 403 `ACTIVITY_FORBIDDEN`.
+
+The client exposes the reads as `client.activity.feed({ query })`, `.audit({ query })`, `.audit.export({ query })` and `.mine({ query })`. To record your own rows, see [Capture and audiences](/docs/activity/capture#recording-your-own-rows).
+
+## Cursors
+
+Lists are newest first, and the export and `exportActivityData` oldest first. A cursor is base64url JSON: the `occurredAt` already reached plus how many rows at exactly that time were returned. Pages never repeat or skip a row, even when many rows share one millisecond. A malformed cursor, or one outside the request's `from` and `to`, answers 400 `ACTIVITY_CURSOR_INVALID`, so keep `from` and `to` the same on every page of one listing.
+
+A row written into the boundary millisecond between two page requests can cause one repeat and one miss: the cursor counts rows at that millisecond, and a new row at that millisecond shifts the count. Rows written at other times never do.

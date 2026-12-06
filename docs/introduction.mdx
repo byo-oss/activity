@@ -1,0 +1,57 @@
+---
+title: Introduction
+description: An organization activity feed and audit log for better-auth apps, stored in your own database.
+group: get started
+order: 1
+---
+
+`@byo-oss/activity` adds an organization activity feed and audit log to a [better-auth](https://better-auth.com) app, kept in your own database. Members see what happened in their org, admins find who did a sensitive thing and export it, and each user sees their own account history. It is one plugin, one table, and one consumer on your event bus.
+
+> Community plugin — not affiliated with the better-auth team.
+
+## What you get
+
+- **One trail.** Rows come in three ways: `record(event)` for the `ByoEvent`s the BYO packages emit (support, notifications, entitlements), built-in capture of better-auth's own actions (sign-in, member removed, role changed, API key created, SSO changes, impersonation), and a server-only `recordActivity` for your app's own actions. See [Capture and audiences](/docs/activity/capture).
+- **The audience is decided when the row is written.** Each row is for the org feed, for org admins only, for one user's own history, or dropped. Readers filter on that column and nothing else, so a private support ticket never reaches the org feed.
+- **Four read endpoints.** The org feed, the audit log with filters, a user's own account activity, and a streamed CSV or JSON Lines export. See [Server API](/docs/activity/api) and [Export](/docs/activity/export).
+- **Your database, your rows.** Retention, org cleanup, user cleanup and a full data export are included. The schema is a documented contract, so leaving is a script. See [Deletion and retention](/docs/activity/lifecycle) and [Schema](/docs/activity/schema).
+
+## Install
+
+```sh
+npm install @byo-oss/activity
+```
+
+Peer dependencies: `better-auth` `^1.7.16`, `@better-auth/core` `^1.7.16` (the same version as `better-auth`), `@byo-oss/core` `^0.2.0` and `better-call` `^1.4.5`. `react` `>=18` is an optional peer, for `/react`. In a monorepo, install the package in each workspace package that imports it: the server package for the plugin, and the UI package for `/client` and `/react`. The package depends on `zod` `^4.6.6`. better-auth already brings `@better-auth/core`, `better-call` and zod 4; install them yourself on a strict package manager such as Yarn.
+
+| Subpath | What it holds |
+|---|---|
+| `@byo-oss/activity` | `activity`, `activityStatements`, `ACTIVITY_ERROR_CODES`, `AUTH_ACTIVITY_TYPES`, `AUTH_APP_ACTIVITY_TYPES`, `deleteOrganizationData`, `exportActivityData`, types |
+| `@byo-oss/activity/client` | `activityClient`, the better-auth client plugin; `activityStatements` again, for an access-control file the browser also loads |
+| `@byo-oss/activity/react` | `useActivityFeed`, `useAuditLog`, `useMyActivity`, `ActivityFeed`, `AuditLog`, `defaultActivityLabels` |
+| `@byo-oss/activity/testing` | `flushActivity`, `hangActivityStore`, `failActivityStore` (ESM and CJS) |
+
+## What this is not (yet)
+
+Not included:
+
+- Tamper evidence (hash chains, signatures, write-once storage): Pangea Secure Audit Log.
+- Log streams to a SIEM or warehouse: WorkOS log streams. In your app, `onRecord` can forward rows.
+- A cross-org staff console, and alerting on events: a notification when a role changes.
+- Recording reads (who viewed what).
+- Password resets (no session) and API-key-authenticated better-auth calls as `apiKey` actors: use `recordActivity`.
+- `/sign-in/username` and `/sign-in/phone-number`: use `recordActivity`.
+
+Later, when someone needs it:
+
+- re-emitting captured auth actions as `ByoEvent`s, so notifications can send security alerts;
+- a WorkOS bridge, when a user moves out;
+- per-org retention, when plans promise different retention;
+- log streams, when a user asks for SIEM delivery.
+
+For when to move to a hosted tool, see [Outgrowing this](/docs/activity/outgrowing).
+
+## Where to go next
+
+- [Quickstart](/docs/activity/quickstart) wires the plugin, the client and the feed, and records a first row.
+- [Options](/docs/activity/options) and [Schema](/docs/activity/schema) list the settings and the table.

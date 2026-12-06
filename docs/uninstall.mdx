@@ -1,0 +1,17 @@
+---
+title: Uninstall
+description: Remove the plugin and drop the activityEvent table.
+group: operations
+order: 4
+---
+
+1. Remove `activity()` from `plugins` and `activityPlugin.record` from the bus list.
+2. Drop the table:
+
+   ```sql
+   drop table "activityEvent";
+   ```
+
+   Activity adds nothing to better-auth's tables, so nothing else remains. Remove `activityStatements` from your access control and `activityClient()` from your client.
+
+To keep the rows first, export them: see [Exporting everything](/docs/activity/export#exporting-everything).

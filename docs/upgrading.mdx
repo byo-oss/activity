@@ -1,0 +1,22 @@
+---
+title: Upgrading
+description: What changed in each release of @byo-oss/activity, starting with the first release.
+group: get started
+order: 3
+---
+
+Each section covers one release. Read the sections between your current version and the latest. The default docs describe the latest published release. Sections marked next describe main, which isn't published yet.
+
+## 0.1.0
+
+The first release. There is nothing to upgrade from: start with the [Quickstart](/docs/activity/quickstart).
+
+It ships:
+
+- the `activity()` better-auth plugin and its one table, `activityEvent`, which is the only change to your schema (see [Schema](/docs/activity/schema));
+- three ways in: `record` for the BYO event bus, capture of better-auth's own actions, and the server-only `recordActivity` (see [Capture and audiences](/docs/activity/capture));
+- four read endpoints (the org feed, the audit log, a user's own activity and a CSV or JSON Lines export) and the server-only `queryActivity` and `processActivityRetention` (see [Server API](/docs/activity/api));
+- retention, organization cleanup, user cleanup and `exportActivityData` (see [Deletion and retention](/docs/activity/lifecycle));
+- the `/client`, `/react` and `/testing` entry points (see [React components](/docs/activity/react) and [Testing](/docs/activity/testing)).
+
+Required peers: `better-auth` and `@better-auth/core` `^1.7.16`, `@byo-oss/core` `^0.2.0` and `better-call` `^1.4.5`. `react` `>=18` is optional, for `/react`.

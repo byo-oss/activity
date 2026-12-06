@@ -1,0 +1,48 @@
+---
+title: React components
+description: The three headless hooks, the ActivityFeed and AuditLog components, labels and the Tailwind setup.
+group: guides
+order: 4
+---
+
+`@byo-oss/activity/react` has three headless hooks and two components. Pass your better-auth client as a prop: there is no global client.
+
+| Export | What it is |
+|---|---|
+| `useActivityFeed({ client, organizationId })` | the org feed, paging with `loadMore` |
+| `useAuditLog({ client, organizationId, filters })` | the audit log, with `types`, `actorId`, `from` and `to` filters; `exportAuditLog({ format, from, to })` returns `{ blob, filename }` with the current filters, plus `exporting` and `exportError` |
+| `useMyActivity({ client })` | the signed-in user's own activity |
+| `ActivityFeed` | a list with one sentence per row; `renderItem`, `onNavigate`, `labels` |
+| `AuditLog` | a table with type, actor and date filters and an export button; `renderRow`, `onNavigate`, `labels`, `typeOptions` |
+| `defaultActivityLabels` | every default string, to copy and override |
+
+Every string is in `labels`, with an English default and a sentence per known type. Components take `className` plus a class prop per part, on shadcn tokens. The filters work from the keyboard and the result count is announced politely. An actor shows as `actor.name`, "System" for system rows and "Deleted user" for a user id with no account.
+
+Tailwind v4 skips `node_modules`, so add `@source "<relative path>/node_modules/@byo-oss/activity/dist";` to the CSS file that imports Tailwind.
+
+```tsx title="components/audit.tsx"
+import { AuditLog, useMyActivity } from "@byo-oss/activity/react"
+import { authClient } from "../lib/auth-client"
+
+export function Audit({ organizationId }: { organizationId: string }) {
+  return <AuditLog client={authClient} organizationId={organizationId} />
+}
+
+export function MySecurityHistory() {
+  const mine = useMyActivity({ client: authClient })
+  return (
+    <ul>
+      {mine.items.map((item) => (
+        <li key={item.id}>
+          {item.type} ({item.outcome})
+        </li>
+      ))}
+      {mine.hasMore ? (
+        <button type="button" onClick={() => mine.loadMore()}>
+          Load more
+        </button>
+      ) : null}
+    </ul>
+  )
+}
+```

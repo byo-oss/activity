@@ -1,0 +1,46 @@
+---
+title: Deletion and retention
+description: What happens to rows when a user, an organization or a member goes away, and how to run the retention sweep.
+group: operations
+order: 1
+---
+
+Activity keeps rows in your database, so deleting people and organizations, and aging rows out, is part of the package.
+
+## Lifecycle
+
+- **User deleted.** A database hook deletes every `user`-audience row about that user in every org, and clears `ipAddress` and `userAgent` on rows the user acted in. Org rows keep the bare id, so the audit trail stays whole and names no one. A write still in flight when the user is deleted checks again after its insert: it removes a `user` row about them and clears the IP and user agent of a row they acted in. The same holds for an org row in flight when its org is deleted, while cleanup is on. See [Delivery guarantees](/docs/activity/delivery) for the edge cases.
+- **Organization deleted.** `/organization/delete` removes the org's rows (`organizationCleanup`, on by default); a refused attempt is recorded and the rows stay. For deletes that never go through the organization plugin, call `deleteOrganizationData(auth, organizationId)`. With `organizationCleanup: false` activity keeps the rows and records the `.deleted` row, and leaves `deleteOrganizationData` out of its `byo` key, so core's fan-out skips it: call `deleteOrganizationData` yourself when you tear an org down.
+- **Member removed or left.** Rows stay. A departed member's actions are the org's history, and activity keeps no per-member state, so there is no member cleanup.
+- **Retention.** `retentionDays` plus the sweep below.
+
+```ts title="lib/purge.ts"
+// server only
+import { deleteOrganizationData } from "@byo-oss/activity"
+import { auth } from "./auth"
+
+export async function purgeOrganization(organizationId: string): Promise<void> {
+  await deleteOrganizationData(auth, organizationId)
+}
+```
+
+## Retention sweep
+
+Retention needs a cron. Call the sweep every few minutes, and again while `hasMore` is true:
+
+```ts title="lib/sweep.ts"
+import { auth } from "./auth"
+
+export async function sweepActivity(): Promise<number> {
+  let deleted = 0
+  let hasMore = true
+  while (hasMore) {
+    const result = await auth.api.processActivityRetention({ body: { batchSize: 500 } })
+    deleted += result.deleted
+    hasMore = result.hasMore
+  }
+  return deleted
+}
+```
+
+The plugin also declares `byo.sweep`, so core's `sweepAll(auth)` runs it with the other BYO packages' sweeps. Retention sweeps are at least once: an overlapping sweep only re-deletes what is already gone.

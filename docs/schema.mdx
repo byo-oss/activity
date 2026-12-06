@@ -1,0 +1,31 @@
+---
+title: Schema
+description: The activityEvent table, its fields and indexes, and why its ids have no foreign keys.
+group: reference
+order: 3
+---
+
+`activityEvent` is a public contract: one table, append-only. Nothing is added to `user`, `organization`, `member` or any other plugin's tables. Rename it with the `schema` option.
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | string | generated |
+| `type` | string | `<package>.<noun>.<past_tense_verb>`; bus rows keep the event's own type, captured rows use `auth.` |
+| `source` | string | `bus`, `capture` or `app` |
+| `occurredAt` | date (ms) | from the event; the time of the call for captured rows |
+| `recordedAt` | date | |
+| `organizationId` | string, optional | plain indexed string, no foreign key |
+| `audience` | string | `organization`, `admin` or `user` |
+| `actorType` | string | `user`, `apiKey` (only from `recordActivity`) or `system` |
+| `actorId` | string, optional | no foreign key; null for `system` |
+| `userId` | string, optional | whom the row is about; no foreign key |
+| `subjectType` | string | |
+| `subjectId` | string | |
+| `data` | json | ids and enums; `Date` values as ISO strings; over 8 KB serialized it becomes `{ truncated: true }` |
+| `outcome` | string | `ok` or an error code |
+| `ipAddress` | string, optional | |
+| `userAgent` | string, optional | at most 512 characters |
+
+Indexes: (`organizationId`, `audience`, `occurredAt`), (`userId`, `audience`, `occurredAt`), (`organizationId`, `actorId`, `occurredAt`), (`actorId`) and (`occurredAt`). Every `findMany` has an explicit limit.
+
+Actor, user and subject ids have no foreign key on purpose. A cascade on `user` would delete the row that records a user's deletion and erase the person from every org's history. Activity does the cleanup itself, in a database hook that works on every adapter (see [Deletion and retention](/docs/activity/lifecycle)).

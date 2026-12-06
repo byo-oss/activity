@@ -1,0 +1,82 @@
+---
+title: Permissions
+description: The three activity permissions, the suggested role mapping, plan gating through authorize and admitting vendor staff.
+group: guides
+order: 2
+---
+
+`activityStatements` is `{ activity: ["read", "audit", "export"] }`. `read` gates the feed, `audit` the audit log, `export` the export. Another person's IP, user agent and email appear only behind `audit` or `export`.
+
+The suggested role mapping, as in the [Quickstart](/docs/activity/quickstart): members get `read`; admins and owners get all three.
+
+## Plan gating
+
+Plan gating goes through the `authorize` option. This one denies `export` unless the organization's plan has the `auditExport` feature (with `@byo-oss/entitlements`), and otherwise applies the same membership and role check the default does:
+
+```ts title="lib/auth-gated.ts"
+import { activity } from "@byo-oss/activity"
+import { defineEntitlements } from "@byo-oss/entitlements/catalog"
+import { createEntitlements, entitlements } from "@byo-oss/entitlements"
+import { betterAuth } from "better-auth"
+import { organization } from "better-auth/plugins/organization"
+
+const catalog = defineEntitlements({
+  features: ["auditExport"],
+  limits: {},
+  plans: {
+    free: { features: { auditExport: false }, limits: {} },
+    business: { features: { auditExport: true }, limits: {} },
+  },
+  defaultPlan: "free",
+})
+
+export const auth = betterAuth({
+  plugins: [
+    organization(),
+    entitlements({ catalog }),
+    activity({
+      // annotate the return type so TypeScript doesn't infer `auth` from itself
+      authorize: async ({ headers, organizationId, permissions }): Promise<boolean> => {
+        if (!organizationId) return false
+        const member = await auth.api.hasPermission({ headers, body: { organizationId, permissions } })
+        if (!member.success) return false
+        if (permissions.activity?.includes("export")) {
+          const gate = await createEntitlements(auth, catalog).hasFeature(organizationId, "auditExport")
+          return gate.allowed
+        }
+        return true
+      },
+    }),
+  ],
+})
+```
+
+## Vendor staff
+
+Vendor staff read a customer's audit log only when your replacement `authorize` admits them: the default requires membership, and a replacement is the one place to say who else may read. Keep the staff list in your own configuration, never in the request:
+
+```ts title="lib/auth-staff.ts"
+import { activity } from "@byo-oss/activity"
+import { betterAuth } from "better-auth"
+import { organization } from "better-auth/plugins/organization"
+
+// user ids, not emails: an email can be registered by anyone before your staff member signs up
+const staffUserIds = new Set((process.env.STAFF_USER_IDS ?? "").split(",").filter(Boolean))
+
+export const auth = betterAuth({
+  plugins: [
+    organization(),
+    activity({
+      authorize: async ({ session, headers, organizationId, permissions }): Promise<boolean> => {
+        if (!organizationId) return false
+        // vendor staff may read the audit log of any customer organization, and nothing else
+        if (staffUserIds.has(session.user.id) && permissions.activity?.every((action) => action === "audit")) return true
+        const member = await auth.api.hasPermission({ headers, body: { organizationId, permissions } })
+        return member.success
+      },
+    }),
+  ],
+})
+```
+
+There is no cross-org staff console; staff use the same endpoints with a customer's `organizationId`. `queryActivity` is for apps that check permission themselves.

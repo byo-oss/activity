@@ -1,0 +1,43 @@
+---
+title: Options
+description: Every option of activity(), with its default, and what boot validation rejects.
+group: reference
+order: 2
+---
+
+`activity(options)` takes one object, and every option is optional.
+
+| Option | Default | Notes |
+|---|---|---|
+| `onEvent` | none | `ByoEventHandler`, accepted for SPEC 11.3. Activity emits no events: its rows record writes that other systems made and already announced. |
+| `onRecord` | none | `(row: ActivityRow) => void \| Promise<void>`. Called after every row is stored, whatever its source, through the same caught, never-awaited path as the write. The hook for running in parallel with a hosted audit log (see [Outgrowing this](/docs/activity/outgrowing)). Not a `ByoEvent`. |
+| `authorize` | membership and role check | `({ session, headers, organizationId, permissions }) => Promise<boolean>`. The default needs the caller to be a member of the organization whose role holds the permission, and denies with no organization. A replacement can admit vendor staff (see [Permissions](/docs/activity/permissions)). |
+| `capture` | `true` | `boolean \| { exclude?: AuthActivityType[] }`. Captures better-auth's own actions as `auth.*` rows. `exclude` lists types to skip. An unknown type in `exclude` fails boot. |
+| `classify` | none | `(row) => Audience \| null \| undefined`. Runs first: a value other than `undefined` is the row's audience (`null` drops the row). App code on the capture path, so it runs inside the guarded, deferred write and a throw is logged. |
+| `retentionDays` | none (keep forever) | An integer of at least 1. `processActivityRetention` deletes older rows. See [Deletion and retention](/docs/activity/lifecycle). |
+| `organizationCleanup` | `true` | Delete an organization's rows after `/organization/delete`. With `false`, core's `deleteOrganizationData` fan-out skips activity, because activity leaves the cleanup out of its `byo` key. |
+| `recordIp` | `true` | With `false`, or better-auth's `advanced.ipAddress.disableIpTracking`, `ipAddress` and `userAgent` stay null on every row. |
+| `schema` | none | Rename the table and columns (better-auth's `mergeSchema`). |
+
+Boot validation throws `[@byo-oss/activity] ...` for a `retentionDays` that is not an integer of at least 1, an unknown `capture.exclude` entry, and a function option that is not a function. `init` adds the plugin-list checks from the [Quickstart](/docs/activity/quickstart).
+
+```ts title="lib/auth-options.ts"
+import { activity } from "@byo-oss/activity"
+import { betterAuth } from "better-auth"
+import { organization } from "better-auth/plugins/organization"
+
+export const auth = betterAuth({
+  plugins: [
+    organization(),
+    activity({
+      retentionDays: 365,
+      capture: { exclude: ["auth.session.revoked"] },
+      // a paid invoice is news for every member, not only admins
+      classify: (row) => (row.type === "billing.invoice.paid" ? "organization" : undefined),
+      onRecord: (row) => {
+        console.log("activity", row.id, row.type)
+      },
+    }),
+  ],
+})
+```
