@@ -174,56 +174,56 @@ importers:
         version: 4.6.7
     devDependencies:
       '@better-auth/api-key':
-        specifier: 1.7.16
-        version: 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))
+        specifier: 1.7.30
+        version: 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))
       '@better-auth/core':
-        specifier: 1.7.16
-        version: 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
+        specifier: 1.7.30
+        version: 1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/kysely-adapter':
-        specifier: 1.7.16
-        version: 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(kysely@0.28.18)
+        specifier: 1.7.30
+        version: 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(kysely@0.29.9)
       '@better-auth/memory-adapter':
-        specifier: 1.7.16
-        version: 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)
+        specifier: 1.7.30
+        version: 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)
       '@better-auth/passkey':
-        specifier: 1.7.16
-        version: 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))(nanostores@1.5.5)
+        specifier: 1.7.30
+        version: 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))(nanostores@1.5.5)
       '@better-auth/sso':
-        specifier: 1.7.16
-        version: 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))
+        specifier: 1.7.30
+        version: 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))
       '@biomejs/biome':
-        specifier: 2.5.15
-        version: 2.5.15
+        specifier: 2.6.11
+        version: 2.6.11
       '@byo-oss/core':
         specifier: 0.2.0
-        version: 0.2.0(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))
+        version: 0.2.0(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))
       '@byo-oss/entitlements':
-        specifier: 0.4.0
-        version: 0.4.0(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))(zod@4.6.7)
-      '@byo-oss/notifications':
-        specifier: 0.14.0
-        version: 0.14.0(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))
-      '@byo-oss/support':
         specifier: 0.5.0
-        version: 0.5.0(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))(zod@4.6.7)
+        version: 0.5.0(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))(zod@4.6.7)
+      '@byo-oss/notifications':
+        specifier: 0.15.1
+        version: 0.15.1(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))
+      '@byo-oss/support':
+        specifier: 0.6.0
+        version: 0.6.0(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))(zod@4.6.7)
       '@electric-sql/pglite':
-        specifier: 0.5.10
-        version: 0.5.10
+        specifier: 0.6.3
+        version: 0.6.3
       '@testing-library/react':
         specifier: 16.3.3
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
-        specifier: 22.20.5
-        version: 22.20.5
+        specifier: 22.20.8
+        version: 22.20.8
       '@types/react':
-        specifier: 19.3.0
-        version: 19.3.0
+        specifier: 19.3.3
+        version: 19.3.3
       '@types/react-dom':
         specifier: 19.3.0
-        version: 19.3.0(@types/react@19.3.0)
+        version: 19.3.0(@types/react@19.3.3)
       better-auth:
         specifier: 1.7.16
-        version: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))
+        version: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))
       better-call:
         specifier: 1.4.5
         version: 1.4.5(zod@4.6.7)
@@ -234,11 +234,11 @@ importers:
         specifier: 21.0.4
         version: 21.0.4
       kysely:
-        specifier: 0.28.18
-        version: 0.28.18
+        specifier: 0.29.9
+        version: 0.29.9
       kysely-pglite:
         specifier: 0.6.1
-        version: 0.6.1(@electric-sql/pglite@0.5.10)(kysely@0.28.18)
+        version: 0.6.1(@electric-sql/pglite@0.6.3)(kysely@0.29.9)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -253,7 +253,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.12
-        version: 4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))
+        version: 4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))
 
 packages:
 
@@ -272,21 +272,35 @@ packages:
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
 
-  '@better-auth/api-key@1.7.16':
-    resolution: {integrity: sha512-IXDVe1RPUQ65iERFEL7VxjCfC2aoaBjGHvyytMLinX3MJJ4GIWqEYog9fiQhYQclz+Gloh0UJ7J3p1/C7P9qQg==}
+  '@better-auth/api-key@1.7.30':
+    resolution: {integrity: sha512-In3Wr/tRCb03TJeURpDJd2EZ1SdJhBa+xdMs4uimiw7AizjDiIpFnAbmU7blBypZ8/fcbeYQI82aO8ymM/BNfw==}
     peerDependencies:
-      '@better-auth/core': ^1.7.16
-      '@better-auth/utils': ^0.4.2 || ^0.5.0
-      better-auth: ^1.7.16
-      better-call: 1.4.5
+      '@better-auth/core': ^1.7.30
+      '@better-auth/utils': 0.5.1
+      better-auth: ^1.7.30
+      better-call: ~1.4.5
 
   '@better-auth/core@1.7.16':
     resolution: {integrity: sha512-dwVAtEAEpjPsCV/TqOKRHreWyuiqvja+TnTTAuVbi3P0afM0+b1+ga+RTXNjVE86Q4HRwRg45Ek3txFrY8/1DA==}
     peerDependencies:
-      '@better-auth/utils': ^0.4.2 || ^0.5.0
+      '@better-auth/utils': 0.5.1
       '@better-fetch/fetch': 1.3.3
       '@opentelemetry/api': ^1.9.0
       better-call: 1.4.5
+      jose: ^6.1.0
+      kysely: ^0.28.5 || ^0.29.0
+      nanostores: ^1.0.1
+    peerDependenciesMeta:
+      '@opentelemetry/api':
+        optional: true
+
+  '@better-auth/core@1.7.30':
+    resolution: {integrity: sha512-Pt9k3Ovf23BTkBIJWmcC0DQtnE+5tkL6Tw5mIRCBQcd3qEos+Bfac23FYYlRM+vN3h8T3Fk6vuAuUGdInPNV/w==}
+    peerDependencies:
+      '@better-auth/utils': 0.5.1
+      '@better-fetch/fetch': 1.3.3
+      '@opentelemetry/api': ^1.9.0
+      better-call: ~1.4.5
       jose: ^6.1.0
       kysely: ^0.28.5 || ^0.29.0
       nanostores: ^1.0.1
@@ -298,7 +312,7 @@ packages:
     resolution: {integrity: sha512-8cgtcWkCmJal+ecrl681Y+SKvMDy5Vg2ydCOPE7X8Mcx1Ud7Mqve3pASG0I2JWMJtrge1m8YbpNmCxhVGh+gpQ==}
     peerDependencies:
       '@better-auth/core': ^1.7.16
-      '@better-auth/utils': ^0.4.2 || ^0.5.0
+      '@better-auth/utils': 0.5.1
       drizzle-orm: ^0.45.2 || >=1.0.0-rc.1 <2.0.0
     peerDependenciesMeta:
       drizzle-orm:
@@ -308,7 +322,17 @@ packages:
     resolution: {integrity: sha512-MkLZwHxhYbVr1QGGDJDZXMT1g54Q5yucDMdLGaz3Y5P8ERRfaqVEe+3MCVCb8XxJ7Rh+VNJKUix4VOBq7vXimg==}
     peerDependencies:
       '@better-auth/core': ^1.7.16
-      '@better-auth/utils': ^0.4.2 || ^0.5.0
+      '@better-auth/utils': 0.5.1
+      kysely: ^0.28.17 || ^0.29.0
+    peerDependenciesMeta:
+      kysely:
+        optional: true
+
+  '@better-auth/kysely-adapter@1.7.30':
+    resolution: {integrity: sha512-Nu/wJ0cWyzm6XNwlEJnyS8JkabwDGz5QAdXsxYcN3pUWZYYSLYI5pmeVpn32DS+0NTieachiaHYHNTQk9SjaMA==}
+    peerDependencies:
+      '@better-auth/core': ^1.7.30
+      '@better-auth/utils': 0.5.1
       kysely: ^0.28.17 || ^0.29.0
     peerDependenciesMeta:
       kysely:
@@ -318,33 +342,39 @@ packages:
     resolution: {integrity: sha512-b0uUE3mhQJDu2QqLDN3XVHhXUhpr6zK+UhjL7IdNteTJJaAMhCcXfpLc7+kpOcNVEEBdRiFXBwsEtxRjcB3rLQ==}
     peerDependencies:
       '@better-auth/core': ^1.7.16
-      '@better-auth/utils': ^0.4.2 || ^0.5.0
+      '@better-auth/utils': 0.5.1
+
+  '@better-auth/memory-adapter@1.7.30':
+    resolution: {integrity: sha512-0I1KKw0nISSo0W8lwMPdZf8dv13vQ1AKlwpwoB+1L6UOBG5YjXjD1blePFNB9KGYDQ+FqS1Xt9xHIG5QtrbcUg==}
+    peerDependencies:
+      '@better-auth/core': ^1.7.30
+      '@better-auth/utils': 0.5.1
 
   '@better-auth/mongo-adapter@1.7.16':
     resolution: {integrity: sha512-uZG9DhCHv7QcF8HtEIgYEL7Lawu0/1Pcp6ABe4ImYQdLV3HNRaAuQU/PxVxFQFAMSpnCVi4Rwg8+Qk8qVn2YMg==}
     peerDependencies:
       '@better-auth/core': ^1.7.16
-      '@better-auth/utils': ^0.4.2 || ^0.5.0
+      '@better-auth/utils': 0.5.1
       mongodb: ^6.0.0 || ^7.0.0
     peerDependenciesMeta:
       mongodb:
         optional: true
 
-  '@better-auth/passkey@1.7.16':
-    resolution: {integrity: sha512-+AoRMdmA1ftBmN4SS9dFhyQ6B0+4zOd09gVRNXa+mVhO/+v9wcXMWTnfKn+36y98mwafLOLMClM3tKhPhkqqXQ==}
+  '@better-auth/passkey@1.7.30':
+    resolution: {integrity: sha512-5xdxpHHR8FEA5jMMQ03dHaLCcxPYWlS9UsxxYHyUJwjN7ux/VYnULY4F6cw1b0ibyEGH5YuOkB+/z6T8XLN/4Q==}
     peerDependencies:
-      '@better-auth/core': ^1.7.16
-      '@better-auth/utils': ^0.4.2 || ^0.5.0
+      '@better-auth/core': ^1.7.30
+      '@better-auth/utils': 0.5.1
       '@better-fetch/fetch': 1.3.3
-      better-auth: ^1.7.16
-      better-call: 1.4.5
+      better-auth: ^1.7.30
+      better-call: ~1.4.5
       nanostores: ^1.0.1
 
   '@better-auth/prisma-adapter@1.7.16':
     resolution: {integrity: sha512-rSVMa4sWxvEURqVR+o4SZvq6dosCvD58nLw2LOw7woz791/CKOMxhrqrjiHLLzx+OfzGO0Ak9x7lrFTUwYO/KQ==}
     peerDependencies:
       '@better-auth/core': ^1.7.16
-      '@better-auth/utils': ^0.4.2 || ^0.5.0
+      '@better-auth/utils': 0.5.1
       '@prisma/client': ^5.0.0 || ^6.0.0 || ^7.0.0
       prisma: ^5.0.0 || ^6.0.0 || ^7.0.0
     peerDependenciesMeta:
@@ -353,20 +383,20 @@ packages:
       prisma:
         optional: true
 
-  '@better-auth/sso@1.7.16':
-    resolution: {integrity: sha512-PhSSeGudD3vLolBM+E/+L/YWil0JaMeS2zuiYkGJb1h3eUTDJuMsXNRWOy/2LL6FTkfAiC1iqUn/WlsgohPeGQ==}
+  '@better-auth/sso@1.7.30':
+    resolution: {integrity: sha512-KB7s8VdaU30Z7KbXUbS+DzattWVRPmnGuOBOxxCVv8oKkZAiy0d1Wa8AxZsVgePjBvl7kgTSTpBpP+haCG9DRw==}
     peerDependencies:
-      '@better-auth/core': ^1.7.16
-      '@better-auth/utils': ^0.4.2 || ^0.5.0
+      '@better-auth/core': ^1.7.30
+      '@better-auth/utils': 0.5.1
       '@better-fetch/fetch': 1.3.3
-      better-auth: ^1.7.16
-      better-call: 1.4.5
+      better-auth: ^1.7.30
+      better-call: ~1.4.5
 
   '@better-auth/telemetry@1.7.16':
     resolution: {integrity: sha512-mwQC0xB8KO636CjBxMZCNgglaIwh18DOemBJyNCy7DBOngkjPdNggPWYB8BpJ8wMqcn3SaKchdWZrNNqLRZV4Q==}
     peerDependencies:
       '@better-auth/core': ^1.7.16
-      '@better-auth/utils': ^0.4.2 || ^0.5.0
+      '@better-auth/utils': 0.5.1
       '@better-fetch/fetch': 1.3.3
 
   '@better-auth/utils@0.5.1':
@@ -375,59 +405,71 @@ packages:
   '@better-fetch/fetch@1.3.3':
     resolution: {integrity: sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg==}
 
-  '@biomejs/biome@2.5.15':
-    resolution: {integrity: sha512-WZTW4slm/pdkh92K6t/3aEN++44JD1PQ7squ7RCMLI1flHGl43DVOIGXvCjHiZgBMO1V4uYxoFNtqrIA4qGuIQ==}
+  '@biomejs/biome@2.6.11':
+    resolution: {integrity: sha512-wq+B0OXvf8+cCQZmkkxA86PGQnzoDnfi5H3fKGMxVSR01eM9ujMHddkTbxGjt1uiUey/H7R6+7NJo7Z6HMY3uA==}
     engines: {node: '>=14.21.3'}
     hasBin: true
 
-  '@biomejs/cli-darwin-arm64@2.5.15':
-    resolution: {integrity: sha512-BZVzFhJ/mUvTLMYbc9x6el0o2Uv5zP7bACYyhFb6fSc1giroXm7PL0a5KqMJ9F+/BnkYRjagD/ROSDVOZ6eapg==}
+  '@biomejs/cli-android-arm64@2.6.11':
+    resolution: {integrity: sha512-Mp37LwQa5Hsx3IllHPxMyLniQVJPeFHkQwdBcALlVdZwvuyCNEnHp/fo+Lr1rngQX61FAvnOPUilGdVvYiOWRg==}
+    engines: {node: '>=14.21.3'}
+    cpu: [arm64]
+    os: [android]
+
+  '@biomejs/cli-android-x64@2.6.11':
+    resolution: {integrity: sha512-pNHE2s9meCYIwWKnr0fHFk8ulX9VnViLSaU9xNORk/X9v1ix5EUm70OVok835gUpHQzsWpitRaq5+mul4J1Yew==}
+    engines: {node: '>=14.21.3'}
+    cpu: [x64]
+    os: [android]
+
+  '@biomejs/cli-darwin-arm64@2.6.11':
+    resolution: {integrity: sha512-KV5LzZDTg3ti8L8nWimjpZpPqBLAnJAH5bRJoBJV7NxIsXWqO1c9/eyI69xNwykuyquo1s/7I/6AY1FjY/BiuQ==}
     engines: {node: '>=14.21.3'}
     cpu: [arm64]
     os: [darwin]
 
-  '@biomejs/cli-darwin-x64@2.5.15':
-    resolution: {integrity: sha512-V5Kw63V+fVGNFhFrizDxMbGXAzZCh8kYzJpy3GI6gTapWDg7bZK9oYC9CbVgQSEdTnupz0U5Efz8Ev+5vdBBXw==}
+  '@biomejs/cli-darwin-x64@2.6.11':
+    resolution: {integrity: sha512-Q0WT/oGzn8DOHqdR+mVwkoiFUSHJRYdArczwmJI8Jlegb3wKXGUBUyhggCsIrAaTEGwCd58K5lKiuWJPicyHEw==}
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [darwin]
 
-  '@biomejs/cli-linux-arm64-musl@2.5.15':
-    resolution: {integrity: sha512-tGzZUTcJCV7tj5Adh/Gn6nR4MycqA3iohq2LEcrarAgRBkU0h0OKd2UzCRkOsOYOuUGaUJb4YmqRqyy2feGGSw==}
+  '@biomejs/cli-linux-arm64-musl@2.6.11':
+    resolution: {integrity: sha512-baKZkRaI7Rpg/5MD4lUtN9hHWA7Zyt76c87Tz8MdYzf4xCmfKMXMD6N0yeMUIbbP90CuRArveB9FhfUFJMV5Ag==}
     engines: {node: '>=14.21.3'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@biomejs/cli-linux-arm64@2.5.15':
-    resolution: {integrity: sha512-XaG7P7eeSLYETD3K9grfB0mQmpLQZjygdbsxekWBJAg4am79fGAtRpfRyNnTvXB2fZFNnJZG3nXm7HBat0+VUw==}
+  '@biomejs/cli-linux-arm64@2.6.11':
+    resolution: {integrity: sha512-0h0khHq1AE5tKHYcDxAE215LAv81pb6ZIvvep6/lzt8oQQIW7VBJ0zdE+JtWUCvEQat+KlOewpdZ+zOgtGMojg==}
     engines: {node: '>=14.21.3'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@biomejs/cli-linux-x64-musl@2.5.15':
-    resolution: {integrity: sha512-IlxUcyxilVGPsE008x13pWdkTbU3nQpP2i9b5UrbOYj6goBkKsRX1XB7yJLcV+O1H9LBchIIm4adOaVLZBX0ZQ==}
+  '@biomejs/cli-linux-x64-musl@2.6.11':
+    resolution: {integrity: sha512-bSmJtJWHhdKKpw8sxhPZgHLOeLlcAtC6uXsfUQ+8qLxHwE3zTHYBG766JAvMMkc+MxEa6I5wt9tT2oCWmHUbtA==}
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@biomejs/cli-linux-x64@2.5.15':
-    resolution: {integrity: sha512-xE4iEW/3LqlYj9GFgGrFsFSH51dEEpUbYWBfeOv0q87WkUDxK2o/HhreSb7qMJqck70RVM6Lg96hgedcAYcOkA==}
+  '@biomejs/cli-linux-x64@2.6.11':
+    resolution: {integrity: sha512-iibg22h3K7L8/QyoKbw+aVR3t4Is/k/n0Ak2Bu+kxqlVhKvhrk10DZkvyAP6xxN7XJXtJi0fG2KPgG8bmsVwmw==}
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@biomejs/cli-win32-arm64@2.5.15':
-    resolution: {integrity: sha512-2kPKzhNlm8C+Ru3GcO0Me2ODkCBLrVOUNuyi84RJyWDVKAA4+Kjj3jMjL938lF6BRfvltC4vB2nPY9SvN51Ovg==}
+  '@biomejs/cli-win32-arm64@2.6.11':
+    resolution: {integrity: sha512-Ihg71B52msrK8ioEQFGtnlRl5h0UFqaJCyJ/sbfzm2WgKVyg9oLQjHvDkKIhy+2okRWhwpWxwi485PbhO5wh0g==}
     engines: {node: '>=14.21.3'}
     cpu: [arm64]
     os: [win32]
 
-  '@biomejs/cli-win32-x64@2.5.15':
-    resolution: {integrity: sha512-yAzh4UqEImV6Hcy0zjUqNfJAsUhoD64FBQCdTG8Md/Z2wQeVP/ZmJ3XRYAs1g8J9fjTFyl2fCtc5FB5til47+g==}
+  '@biomejs/cli-win32-x64@2.6.11':
+    resolution: {integrity: sha512-437Nx3EftvyX0c6HwOPmtehmgjLR5sROsNEilp7sb+6rUmYPTjItsC6AG+Cuhp/xbgi0deMQ9+lyo1CKvxwHJQ==}
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [win32]
@@ -438,8 +480,8 @@ packages:
     peerDependencies:
       better-auth: ^1.7.16
 
-  '@byo-oss/entitlements@0.4.0':
-    resolution: {integrity: sha512-I/fOaV1hhq+RgdXmui7ocrKrnpLVdXaWxCO75rP2AHJgBHwRkaSPCp28kHZJEAE0s2IeQ3NAOLR6+qDOpJ3BMQ==}
+  '@byo-oss/entitlements@0.5.0':
+    resolution: {integrity: sha512-msuUWNGngEv4h2sbcYrQndMWEYUJ1MZKW09CO941/ahSmA7tZf6pcfVTyECH3WPSxUWKIUICvMFhnhSWJi5PGQ==}
     engines: {node: '>=20'}
     peerDependencies:
       '@better-auth/core': ^1.7.16
@@ -475,8 +517,8 @@ packages:
       vitest:
         optional: true
 
-  '@byo-oss/notifications@0.14.0':
-    resolution: {integrity: sha512-5+BztgVH3YXgjW7DljN+3Bd4+FSW2mdQsy/6zUcq9qT2JrvDIk7ExbjokzM6o800Az+S7t7ZWa5sj1vzJqiGYA==}
+  '@byo-oss/notifications@0.15.1':
+    resolution: {integrity: sha512-JHdhTBWS3bpa74qCljFpwhp5XakTrt6bGNcQNXxajKO6Pe94f6Z2fE/xRW9RihPnuUU+B1ZqsKx95AmeS7TRYA==}
     peerDependencies:
       '@better-auth/core': ^1.7.16
       '@wraps.dev/email': '>=0.15.1'
@@ -491,8 +533,8 @@ packages:
       vitest:
         optional: true
 
-  '@byo-oss/support@0.5.0':
-    resolution: {integrity: sha512-IBU3okve7DwePuku2RmIxZ5UmYb9GnXf6HX1Qd4kPF4KcyrUCQBl8MOKWmBdo0nKp6V8ZtqDKucc4yxV2GG4Tw==}
+  '@byo-oss/support@0.6.0':
+    resolution: {integrity: sha512-BnfLTc5dZfDLl7bZ68upPu4ifxZSU//a+9qo0QD8zEWAYqWbFt2mHesNufuUGWLoB24PgKyDdddq7g5pwHZ5Eg==}
     engines: {node: '>=20.18.1'}
     peerDependencies:
       '@aws-sdk/client-s3': '>=3'
@@ -512,8 +554,8 @@ packages:
       vitest:
         optional: true
 
-  '@electric-sql/pglite@0.5.10':
-    resolution: {integrity: sha512-tXc/25U3ulOkiRQuTFdwIv+JhBqtMdAF7Gvo6CfZZWtSB4+hgC4Wr2vwK5ngvvN5PJfAAEGIsfyCVy1JhCOBYw==}
+  '@electric-sql/pglite@0.6.3':
+    resolution: {integrity: sha512-iTCYXXUbH81ZxLZ2A79/pOSpVfPlP2lzxmWSCKTfvI6C6MoXuouHPl/PJwSPbvdq9YzJX+Vqp0SmsmykrUAYOQ==}
 
   '@esbuild/aix-ppc64@0.27.7':
     resolution: {integrity: sha512-EKX3Qwmhz1eMdEJokhALr0YiD0lhQNwDqkPYyPhiSwKrh7/4KRjQc04sZ8db+5DVVnZ1LmbNDI1uAMPEUBnQPg==}
@@ -1102,16 +1144,16 @@ packages:
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
-  '@types/node@22.20.5':
-    resolution: {integrity: sha512-U2+DNr+wSjpsTS/wZGYHq7GcwfuSmKiKvoPvK22zwTlRhU91yOniN4qRR5KhIjvif7ysw/dz/hKmfDH0Ris4aA==}
+  '@types/node@22.20.8':
+    resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
 
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
       '@types/react': ^19.3.0
 
-  '@types/react@19.3.0':
-    resolution: {integrity: sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==}
+  '@types/react@19.3.3':
+    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
 
   '@types/whatwg-mimetype@3.0.2':
     resolution: {integrity: sha512-c2AKvDT8ToxLIOUlN51gTiHXflsfIFisS4pO7pDPoKouJCESkhZnEy623gwP9laCy5lnLDAw1vAzu2vM2YLOrA==}
@@ -1677,9 +1719,9 @@ packages:
       '@electric-sql/pglite': '*'
       kysely: '*'
 
-  kysely@0.28.18:
-    resolution: {integrity: sha512-lf6nEHwPlaWbUDw5rycPSkEVGVC7sF7hzY7kH0OryleqK8Ym0zZ+RjI8o+RpHHlxpbKVC1d+UoQSW8GFxGQf4Q==}
-    engines: {node: '>=20.0.0'}
+  kysely@0.29.9:
+    resolution: {integrity: sha512-K48ErswC3MlIcBqR0pYIIEl+n9rIgwxgzaM1FxKHMXn7egxr1NHj7bCeF98mXl9A3/QoL5I7mo5S/mLXgeDgGA==}
+    engines: {node: '>=22.0.0'}
 
   libbase64@1.4.1:
     resolution: {integrity: sha512-Nyh3H90B3gRtrcxIe56Ayy7635J0jmh6AbxbQgQae8wrSPQMH5wFqJChiMTB13yKG512L3YspbA5DzumhFTITA==}
@@ -2346,71 +2388,94 @@ snapshots:
 
   '@babel/runtime@7.29.17': {}
 
-  '@better-auth/api-key@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))':
+  '@better-auth/api-key@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))':
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
+      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/utils': 0.5.1
-      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))
+      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))
       better-call: 1.4.5(zod@4.6.7)
       zod: 4.6.7
 
-  '@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)':
+  '@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)':
     dependencies:
       '@better-auth/utils': 0.5.1
       '@better-fetch/fetch': 1.3.3
       '@standard-schema/spec': 1.1.0
       better-call: 1.4.5(zod@4.6.7)
       jose: 6.2.19
-      kysely: 0.28.18
+      kysely: 0.29.9
       nanostores: 1.5.5
       zod: 4.6.7
 
-  '@better-auth/drizzle-adapter@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)':
+  '@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)':
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
+      '@better-auth/utils': 0.5.1
+      '@better-fetch/fetch': 1.3.3
+      '@standard-schema/spec': 1.1.0
+      better-call: 1.4.5(zod@4.6.7)
+      jose: 6.2.19
+      kysely: 0.29.9
+      nanostores: 1.5.5
+      zod: 4.6.7
+
+  '@better-auth/drizzle-adapter@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)':
+    dependencies:
+      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/utils': 0.5.1
 
-  '@better-auth/kysely-adapter@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(kysely@0.28.18)':
+  '@better-auth/kysely-adapter@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(kysely@0.29.9)':
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
+      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/utils': 0.5.1
     optionalDependencies:
-      kysely: 0.28.18
+      kysely: 0.29.9
 
-  '@better-auth/memory-adapter@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)':
+  '@better-auth/kysely-adapter@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(kysely@0.29.9)':
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
+      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
+      '@better-auth/utils': 0.5.1
+    optionalDependencies:
+      kysely: 0.29.9
+
+  '@better-auth/memory-adapter@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)':
+    dependencies:
+      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/utils': 0.5.1
 
-  '@better-auth/mongo-adapter@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)':
+  '@better-auth/memory-adapter@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)':
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
+      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/utils': 0.5.1
 
-  '@better-auth/passkey@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))(nanostores@1.5.5)':
+  '@better-auth/mongo-adapter@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)':
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
+      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
+      '@better-auth/utils': 0.5.1
+
+  '@better-auth/passkey@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))(nanostores@1.5.5)':
+    dependencies:
+      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/utils': 0.5.1
       '@better-fetch/fetch': 1.3.3
       '@simplewebauthn/browser': 13.3.0
       '@simplewebauthn/server': 13.3.3
-      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))
+      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))
       better-call: 1.4.5(zod@4.6.7)
       nanostores: 1.5.5
       zod: 4.6.7
 
-  '@better-auth/prisma-adapter@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)':
+  '@better-auth/prisma-adapter@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)':
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
+      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/utils': 0.5.1
 
-  '@better-auth/sso@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))':
+  '@better-auth/sso@1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))':
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
+      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/utils': 0.5.1
       '@better-fetch/fetch': 1.3.3
       '@xmldom/xmldom': 0.9.12
-      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))
+      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))
       better-call: 1.4.5(zod@4.6.7)
       fast-xml-parser: 5.12.1
       jose: 6.2.19
@@ -2418,9 +2483,9 @@ snapshots:
       tldts: 7.6.4
       zod: 4.6.7
 
-  '@better-auth/telemetry@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)':
+  '@better-auth/telemetry@1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)':
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
+      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/utils': 0.5.1
       '@better-fetch/fetch': 1.3.3
 
@@ -2430,91 +2495,99 @@ snapshots:
 
   '@better-fetch/fetch@1.3.3': {}
 
-  '@biomejs/biome@2.5.15':
+  '@biomejs/biome@2.6.11':
     optionalDependencies:
-      '@biomejs/cli-darwin-arm64': 2.5.15
-      '@biomejs/cli-darwin-x64': 2.5.15
-      '@biomejs/cli-linux-arm64': 2.5.15
-      '@biomejs/cli-linux-arm64-musl': 2.5.15
-      '@biomejs/cli-linux-x64': 2.5.15
-      '@biomejs/cli-linux-x64-musl': 2.5.15
-      '@biomejs/cli-win32-arm64': 2.5.15
-      '@biomejs/cli-win32-x64': 2.5.15
+      '@biomejs/cli-android-arm64': 2.6.11
+      '@biomejs/cli-android-x64': 2.6.11
+      '@biomejs/cli-darwin-arm64': 2.6.11
+      '@biomejs/cli-darwin-x64': 2.6.11
+      '@biomejs/cli-linux-arm64': 2.6.11
+      '@biomejs/cli-linux-arm64-musl': 2.6.11
+      '@biomejs/cli-linux-x64': 2.6.11
+      '@biomejs/cli-linux-x64-musl': 2.6.11
+      '@biomejs/cli-win32-arm64': 2.6.11
+      '@biomejs/cli-win32-x64': 2.6.11
 
-  '@biomejs/cli-darwin-arm64@2.5.15':
+  '@biomejs/cli-android-arm64@2.6.11':
     optional: true
 
-  '@biomejs/cli-darwin-x64@2.5.15':
+  '@biomejs/cli-android-x64@2.6.11':
     optional: true
 
-  '@biomejs/cli-linux-arm64-musl@2.5.15':
+  '@biomejs/cli-darwin-arm64@2.6.11':
     optional: true
 
-  '@biomejs/cli-linux-arm64@2.5.15':
+  '@biomejs/cli-darwin-x64@2.6.11':
     optional: true
 
-  '@biomejs/cli-linux-x64-musl@2.5.15':
+  '@biomejs/cli-linux-arm64-musl@2.6.11':
     optional: true
 
-  '@biomejs/cli-linux-x64@2.5.15':
+  '@biomejs/cli-linux-arm64@2.6.11':
     optional: true
 
-  '@biomejs/cli-win32-arm64@2.5.15':
+  '@biomejs/cli-linux-x64-musl@2.6.11':
     optional: true
 
-  '@biomejs/cli-win32-x64@2.5.15':
+  '@biomejs/cli-linux-x64@2.6.11':
     optional: true
 
-  '@byo-oss/core@0.2.0(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))':
+  '@biomejs/cli-win32-arm64@2.6.11':
+    optional: true
+
+  '@biomejs/cli-win32-x64@2.6.11':
+    optional: true
+
+  '@byo-oss/core@0.2.0(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))':
     dependencies:
-      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))
+      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))
 
-  '@byo-oss/entitlements@0.4.0(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))(zod@4.6.7)':
+  '@byo-oss/entitlements@0.5.0(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))(better-call@1.4.5(zod@4.6.7))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))(zod@4.6.7)':
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
-      '@byo-oss/core': 0.2.0(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))
-      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))
+      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
+      '@byo-oss/core': 0.2.0(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))
+      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))
       better-call: 1.4.5(zod@4.6.7)
       zod: 4.6.7
     optionalDependencies:
       react: 19.3.1
-      vitest: 4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))
+      vitest: 4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))
 
-  '@byo-oss/mailer@0.2.0(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))':
+  '@byo-oss/mailer@0.2.0(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))':
     optionalDependencies:
-      vitest: 4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))
+      vitest: 4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))
 
-  '@byo-oss/notifications@0.14.0(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))':
+  '@byo-oss/notifications@0.15.1(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))':
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
-      '@byo-oss/core': 0.2.0(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))
-      '@byo-oss/mailer': 0.2.0(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))
-      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))
+      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
+      '@byo-oss/core': 0.2.0(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))
+      '@byo-oss/mailer': 0.2.0(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))
+      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))
       zod: 4.6.7
     optionalDependencies:
       react: 19.3.1
-      vitest: 4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))
+      vitest: 4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))
     transitivePeerDependencies:
       - '@aws-sdk/client-sesv2'
       - '@opencoredev/email-sdk'
 
-  '@byo-oss/support@0.5.0(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))(zod@4.6.7)':
+  '@byo-oss/support@0.6.0(@better-auth/core@1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))(zod@4.6.7)':
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
-      '@byo-oss/core': 0.2.0(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))))
-      '@byo-oss/mailer': 0.2.0(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))
-      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)))
+      '@better-auth/core': 1.7.30(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
+      '@byo-oss/core': 0.2.0(better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))))
+      '@byo-oss/mailer': 0.2.0(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))
+      better-auth: 1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)))
       mailauth: 8.2.0
       postal-mime: 4.2.1
       zod: 4.6.7
     optionalDependencies:
       react: 19.3.1
-      vitest: 4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))
+      vitest: 4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))
     transitivePeerDependencies:
       - '@aws-sdk/client-sesv2'
       - '@opencoredev/email-sdk'
 
-  '@electric-sql/pglite@0.5.10': {}
+  '@electric-sql/pglite@0.6.3': {}
 
   '@esbuild/aix-ppc64@0.27.7':
     optional: true
@@ -2957,15 +3030,15 @@ snapshots:
       picocolors: 1.1.1
       pretty-format: 27.5.1
 
-  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.17
       '@testing-library/dom': 10.4.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
-      '@types/react': 19.3.0
-      '@types/react-dom': 19.3.0(@types/react@19.3.0)
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
   '@types/aria-query@5.0.4': {}
 
@@ -2978,15 +3051,15 @@ snapshots:
 
   '@types/estree@1.0.11': {}
 
-  '@types/node@22.20.5':
+  '@types/node@22.20.8':
     dependencies:
       undici-types: 6.21.0
 
-  '@types/react-dom@19.3.0(@types/react@19.3.0)':
+  '@types/react-dom@19.3.0(@types/react@19.3.3)':
     dependencies:
-      '@types/react': 19.3.0
+      '@types/react': 19.3.3
 
-  '@types/react@19.3.0':
+  '@types/react@19.3.3':
     dependencies:
       csstype: 3.2.4
 
@@ -2994,7 +3067,7 @@ snapshots:
 
   '@types/ws@8.18.2':
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.8
 
   '@vitest/expect@4.1.12':
     dependencies:
@@ -3005,13 +3078,13 @@ snapshots:
       chai: 6.3.0
       tinyrainbow: 3.2.0
 
-  '@vitest/mocker@4.1.12(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))':
+  '@vitest/mocker@4.1.12(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.4.1(@types/node@22.20.5)(esbuild@0.27.7)
+      vite: 8.4.1(@types/node@22.20.8)(esbuild@0.27.7)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -3088,15 +3161,15 @@ snapshots:
 
   balanced-match@4.0.4: {}
 
-  better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))):
+  better-auth@1.7.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))):
     dependencies:
-      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5)
-      '@better-auth/drizzle-adapter': 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)
-      '@better-auth/kysely-adapter': 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(kysely@0.28.18)
-      '@better-auth/memory-adapter': 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)
-      '@better-auth/mongo-adapter': 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)
-      '@better-auth/prisma-adapter': 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)
-      '@better-auth/telemetry': 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.28.18)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)
+      '@better-auth/core': 1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5)
+      '@better-auth/drizzle-adapter': 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)
+      '@better-auth/kysely-adapter': 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(kysely@0.29.9)
+      '@better-auth/memory-adapter': 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)
+      '@better-auth/mongo-adapter': 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)
+      '@better-auth/prisma-adapter': 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)
+      '@better-auth/telemetry': 1.7.16(@better-auth/core@1.7.16(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.19)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)
       '@better-auth/utils': 0.5.1
       '@better-fetch/fetch': 1.3.3
       '@noble/ciphers': 2.4.0
@@ -3104,13 +3177,13 @@ snapshots:
       better-call: 1.4.5(zod@4.6.7)
       defu: 6.1.7
       jose: 6.2.19
-      kysely: 0.28.18
+      kysely: 0.29.9
       nanostores: 1.5.5
       zod: 4.6.7
     optionalDependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      vitest: 4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))
+      vitest: 4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))
     transitivePeerDependencies:
       - '@opentelemetry/api'
 
@@ -3140,7 +3213,7 @@ snapshots:
 
   buffer-image-size@0.6.4:
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.8
 
   bundle-require@5.1.0(esbuild@0.27.7):
     dependencies:
@@ -3385,7 +3458,7 @@ snapshots:
 
   happy-dom@21.0.4:
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.8
       '@types/whatwg-mimetype': 3.0.2
       '@types/ws': 8.18.2
       buffer-image-size: 0.6.4
@@ -3477,19 +3550,19 @@ snapshots:
     optionalDependencies:
       graceful-fs: 4.2.12
 
-  kysely-codegen@0.15.0(kysely@0.28.18):
+  kysely-codegen@0.15.0(kysely@0.29.9):
     dependencies:
       chalk: 4.1.2
       dotenv: 16.6.1
       dotenv-expand: 11.0.7
       git-diff: 2.0.7
-      kysely: 0.28.18
+      kysely: 0.29.9
       micromatch: 4.0.8
       minimist: 1.2.8
 
-  kysely-pglite@0.6.1(@electric-sql/pglite@0.5.10)(kysely@0.28.18):
+  kysely-pglite@0.6.1(@electric-sql/pglite@0.6.3)(kysely@0.29.9):
     dependencies:
-      '@electric-sql/pglite': 0.5.10
+      '@electric-sql/pglite': 0.6.3
       '@oclif/core': 4.14.0
       '@repeaterjs/repeater': 3.1.0
       '@sindresorhus/is': 7.2.0
@@ -3498,8 +3571,8 @@ snapshots:
       fs-extra: 11.4.1
       globby: 14.1.0
       jiti: 2.0.0-beta.3
-      kysely: 0.28.18
-      kysely-codegen: 0.15.0(kysely@0.28.18)
+      kysely: 0.29.9
+      kysely-codegen: 0.15.0(kysely@0.29.9)
       radash: 12.1.1
     transitivePeerDependencies:
       - '@libsql/kysely-libsql'
@@ -3511,7 +3584,7 @@ snapshots:
       - tarn
       - tedious
 
-  kysely@0.28.18: {}
+  kysely@0.29.9: {}
 
   libbase64@1.4.1: {}
 
@@ -3965,7 +4038,7 @@ snapshots:
 
   universalify@2.0.1: {}
 
-  vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7):
+  vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -3973,15 +4046,15 @@ snapshots:
       rolldown: 1.3.4
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.8
       esbuild: 0.27.7
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
 
-  vitest@4.1.12(@types/node@22.20.5)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7)):
+  vitest@4.1.12(@types/node@22.20.8)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.4.1(@types/node@22.20.5)(esbuild@0.27.7))
+      '@vitest/mocker': 4.1.12(vite@8.4.1(@types/node@22.20.8)(esbuild@0.27.7))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -3998,10 +4071,10 @@ snapshots:
       tinyexec: 1.4.0
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.0
-      vite: 8.4.1(@types/node@22.20.5)(esbuild@0.27.7)
+      vite: 8.4.1(@types/node@22.20.8)(esbuild@0.27.7)
       why-is-node-running: 2.3.0
     optionalDependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.8
       happy-dom: 21.0.4
     transitivePeerDependencies:
       - msw
